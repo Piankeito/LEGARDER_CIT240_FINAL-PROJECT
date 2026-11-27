@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" fill="none" role="img" aria-label="Editorial architectural workspace and monogram illustration for Piankate Legarde">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="120" y1="120" x2="520" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#334155" stroke-width="0.75" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="720" fill="url(#bgGrad)"/>
+  <rect width="640" height="720" fill="url(#grid)"/>
+
+  <!-- Architectural frame -->
+  <rect x="44" y="44" width="552" height="632" rx="12" stroke="#334155" stroke-width="1.5"/>
+  <line x1="44" y1="112" x2="596" y2="112" stroke="#334155" stroke-width="1"/>
+  <line x1="44" y1="584" x2="596" y2="584" stroke="#334155" stroke-width="1"/>
+
+  <!-- Top plate metadata -->
+  <text x="72" y="84" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.5">WVSU · CIT 240 · ILOILO CITY</text>
+  <text x="568" y="84" text-anchor="end" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">2026</text>
+
+  <!-- Centerpiece geometric portrait & developer emblem -->
+  <circle cx="320" cy="306" r="138" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <circle cx="320" cy="306" r="108" fill="#0B1220" stroke="url(#accentGrad)" stroke-width="2"/>
+
+  <!-- Minimalist portrait silhouette -->
+  <circle cx="320" cy="274" r="38" fill="#E2E8F0"/>
+  <path d="M248 378 C252 336 280 318 320 318 C360 318 388 336 392 378" fill="#2563EB" opacity="0.9"/>
+  <path d="M266 378 C272 346 292 332 320 332 C348 332 368 346 374 378" fill="#E2E8F0" opacity="0.95"/>
+
+  <!-- Clean layered terminal window card below portrait -->
+  <rect x="96" y="454" width="448" height="102" rx="8" fill="#0B1220" stroke="#334155" stroke-width="1.25"/>
+  <line x1="96" y1="484" x2="544" y2="484" stroke="#1E293B" stroke-width="1"/>
+  <text x="116" y="473" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">portfolio.config.json</text>
+  <text x="116" y="510" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">maintainer: "Piankate Legarde"</text>
+  <text x="116" y="534" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">stack: ["HTML5", "CSS3", "Vanilla JS", "Linux"]</text>
+
+  <!-- Bottom signature strip -->
+  <text x="72" y="628" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22">Piankate Legarde</text>
+  <text x="72" y="652" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Open Source Developer &amp; CIT Capstone Author</text>
+  <rect x="492" y="612" width="76" height="40" rx="6" fill="#2563EB"/>
+  <text x="530" y="637" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="16">PL</text>
+</svg>

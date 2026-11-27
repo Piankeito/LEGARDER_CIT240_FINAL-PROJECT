@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Screenshot mockup of Looma CLI Git Commit and Changelog Linter">
+  <rect width="800" height="600" fill="#0F172A"/>
+  <rect x="48" y="48" width="704" height="504" rx="12" fill="#090D16" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="48" y1="96" x2="752" y2="96" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Window controls -->
+  <circle cx="80" cy="72" r="6" fill="#475569"/>
+  <circle cx="102" cy="72" r="6" fill="#475569"/>
+  <circle cx="124" cy="72" r="6" fill="#475569"/>
+  <text x="400" y="77" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">looma-cli — bash — 92x30</text>
+
+  <!-- Terminal lines -->
+  <text x="80" y="144" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">$ looma check --range main..HEAD --format changelog</text>
+  <text x="80" y="182" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Inspecting 6 commits in repository cit240-portfolio...</text>
+
+  <rect x="80" y="208" width="640" height="224" rx="8" fill="#111827" stroke="#1E293B" stroke-width="1"/>
+  <text x="104" y="242" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">PASS  feat(nav): add responsive mobile drawer toggle</text>
+  <text x="104" y="274" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">PASS  style(grid): add tablet &amp; mobile media queries</text>
+  <text x="104" y="306" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">PASS  docs(readme): document GitHub Pages workflow</text>
+  <text x="104" y="338" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">WARN  chore: missing scope in commit 8f31a9c</text>
+  <text x="104" y="370" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">PASS  a11y(focus): enforce keyboard focus-visible rings</text>
+  <text x="104" y="406" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Generated CHANGELOG.md (5 features, 1 chore · 0.04s)</text>
+
+  <!-- Summary footer bar -->
+  <rect x="80" y="456" width="180" height="56" rx="8" fill="#1E293B"/>
+  <text x="100" y="480" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">CONVENTIONAL SCORE</text>
+  <text x="100" y="501" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="16">5 / 6 Valid</text>
+
+  <rect x="280" y="456" width="210" height="56" rx="8" fill="#1E293B"/>
+  <text x="300" y="480" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">RELEASE TARGET</text>
+  <text x="300" y="501" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="16">v1.2.0-rc1</text>
+
+  <rect x="510" y="456" width="210" height="56" rx="8" fill="#2563EB"/>
+  <text x="615" y="489" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="600" font-size="14">Export Release Notes</text>
+</svg>
