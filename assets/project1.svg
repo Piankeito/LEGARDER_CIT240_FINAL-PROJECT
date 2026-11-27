@@ -1,35 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Screenshot mockup of Looma CLI Git Commit and Changelog Linter">
-  <rect width="800" height="600" fill="#0F172A"/>
-  <rect x="48" y="48" width="704" height="504" rx="12" fill="#090D16" stroke="#1E293B" stroke-width="1.5"/>
-  <line x1="48" y1="96" x2="752" y2="96" stroke="#1E293B" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="HusbandryF multi-page animal care website preview">
+  <rect width="640" height="400" fill="#eef4f4"/>
+  <rect x="24" y="20" width="592" height="360" rx="14" fill="#ffffff" stroke="#c7d5d5" stroke-width="2"/>
+  <rect x="24" y="20" width="592" height="46" rx="14" fill="#0b6b6b"/>
+  <rect x="24" y="52" width="592" height="14" fill="#0b6b6b"/>
+  <text x="44" y="49" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">HusbandryF</text>
+  <text x="340" y="48" fill="#cdeeed" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Home</text>
+  <text x="394" y="48" fill="#cdeeed" font-family="system-ui, sans-serif" font-size="12">Pets</text>
+  <text x="438" y="48" fill="#cdeeed" font-family="system-ui, sans-serif" font-size="12">Services</text>
+  <text x="504" y="48" fill="#cdeeed" font-family="system-ui, sans-serif" font-size="12">About</text>
+  <text x="556" y="48" fill="#cdeeed" font-family="system-ui, sans-serif" font-size="12">Contact</text>
 
-  <!-- Window controls -->
-  <circle cx="80" cy="72" r="6" fill="#475569"/>
-  <circle cx="102" cy="72" r="6" fill="#475569"/>
-  <circle cx="124" cy="72" r="6" fill="#475569"/>
-  <text x="400" y="77" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">looma-cli — bash — 92x30</text>
+  <rect x="44" y="84" width="552" height="112" rx="10" fill="#f2f9f8" stroke="#cbe3e1"/>
+  <text x="64" y="116" fill="#0b6b6b" font-family="monospace" font-size="12" font-weight="700">HTML5 · CSS3 · MULTI-PAGE</text>
+  <text x="64" y="144" fill="#14202b" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Animal &amp; Pet Care Portal</text>
+  <text x="64" y="170" fill="#4a5a68" font-family="system-ui, sans-serif" font-size="13">index.html · Pets.html · Services.html · abtus.html · Contus.html</text>
 
-  <!-- Terminal lines -->
-  <text x="80" y="144" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">$ looma check --range main..HEAD --format changelog</text>
-  <text x="80" y="182" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Inspecting 6 commits in repository cit240-portfolio...</text>
+  <rect x="44" y="214" width="172" height="142" rx="10" fill="#ffffff" stroke="#d4dfe6"/>
+  <circle cx="80" cy="252" r="18" fill="#e0a526" opacity="0.22"/>
+  <circle cx="80" cy="252" r="9" fill="#e0a526"/>
+  <text x="62" y="294" fill="#14202b" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Pets Gallery</text>
+  <text x="62" y="316" fill="#4a5a68" font-family="system-ui, sans-serif" font-size="12">Adoption &amp; care</text>
+  <text x="62" y="334" fill="#4a5a68" font-family="system-ui, sans-serif" font-size="12">profiles</text>
 
-  <rect x="80" y="208" width="640" height="224" rx="8" fill="#111827" stroke="#1E293B" stroke-width="1"/>
-  <text x="104" y="242" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">PASS  feat(nav): add responsive mobile drawer toggle</text>
-  <text x="104" y="274" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">PASS  style(grid): add tablet &amp; mobile media queries</text>
-  <text x="104" y="306" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">PASS  docs(readme): document GitHub Pages workflow</text>
-  <text x="104" y="338" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">WARN  chore: missing scope in commit 8f31a9c</text>
-  <text x="104" y="370" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">PASS  a11y(focus): enforce keyboard focus-visible rings</text>
-  <text x="104" y="406" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Generated CHANGELOG.md (5 features, 1 chore · 0.04s)</text>
+  <rect x="234" y="214" width="172" height="142" rx="10" fill="#ffffff" stroke="#d4dfe6"/>
+  <circle cx="270" cy="252" r="18" fill="#0b6b6b" opacity="0.16"/>
+  <rect x="262" y="244" width="16" height="16" rx="4" fill="#0b6b6b"/>
+  <text x="252" y="294" fill="#14202b" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Care Services</text>
+  <text x="252" y="316" fill="#4a5a68" font-family="system-ui, sans-serif" font-size="12">Grooming, health,</text>
+  <text x="252" y="334" fill="#4a5a68" font-family="system-ui, sans-serif" font-size="12">&amp; feeding guide</text>
 
-  <!-- Summary footer bar -->
-  <rect x="80" y="456" width="180" height="56" rx="8" fill="#1E293B"/>
-  <text x="100" y="480" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">CONVENTIONAL SCORE</text>
-  <text x="100" y="501" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="16">5 / 6 Valid</text>
-
-  <rect x="280" y="456" width="210" height="56" rx="8" fill="#1E293B"/>
-  <text x="300" y="480" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">RELEASE TARGET</text>
-  <text x="300" y="501" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="16">v1.2.0-rc1</text>
-
-  <rect x="510" y="456" width="210" height="56" rx="8" fill="#2563EB"/>
-  <text x="615" y="489" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="600" font-size="14">Export Release Notes</text>
+  <rect x="424" y="214" width="172" height="142" rx="10" fill="#ffffff" stroke="#d4dfe6"/>
+  <circle cx="460" cy="252" r="18" fill="#2563eb" opacity="0.16"/>
+  <rect x="452" y="246" width="16" height="12" rx="2" fill="#2563eb"/>
+  <text x="442" y="294" fill="#14202b" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Contact Desk</text>
+  <text x="442" y="316" fill="#4a5a68" font-family="system-ui, sans-serif" font-size="12">Direct inquiry</text>
+  <text x="442" y="334" fill="#4a5a68" font-family="system-ui, sans-serif" font-size="12">&amp; location info</text>
 </svg>

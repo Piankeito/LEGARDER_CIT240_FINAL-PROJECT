@@ -225,86 +225,7 @@ p {
   font-weight: 600;
 }
 
-/* ===== GitHub Sync & Data-Driven D3 Analytics ===== */
-.github-input {
-  width: 190px;
-  font-family: var(--font-mono);
-}
-
-.kpi-tile {
-  background: var(--alt);
-  border: 1px solid var(--bs-border-color);
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  height: 100%;
-}
-
-.kpi-label {
-  font-size: 0.8rem;
-  color: var(--bs-secondary-color);
-}
-
-.kpi-value {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--bs-body-color);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.d3-pie-host {
-  width: 100%;
-  max-width: 260px;
-  aspect-ratio: 1 / 1;
-}
-
-.d3-pie-host svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.pie-slice {
-  cursor: pointer;
-  transition: opacity 0.18s ease;
-}
-
-.pie-center-value {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 20px;
-  font-weight: 600;
-  fill: var(--bs-body-color);
-}
-
-.pie-center-label {
-  font-family: var(--bs-body-font-family);
-  font-size: 12px;
-  font-weight: 500;
-  fill: var(--bs-secondary-color);
-}
-
-.language-table tbody tr {
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.language-table tbody tr.is-highlighted > * {
-  background-color: var(--alt);
-}
-
-.language-table td.num-col,
-.language-table th.num-col {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
+/* ===== Language Swatch ===== */
 .lang-swatch {
   display: inline-block;
   width: 10px;
@@ -618,22 +539,20 @@ p {
     color: #111827 !important;
   }
 
-  /* Hide navigation, modals, sync toolbar, filters, and interactive buttons */
+  /* Hide navigation, modals, filters, and interactive buttons */
   .skip-link,
   .site-header,
   .navbar,
   .theme-toggle,
   .filters,
   .filter-btn,
-  .github-sync-card,
   .hero .btn,
   .project-card .card-footer,
   .card .btn,
   .btn,
   .btn-close,
   .demo-modal-backdrop,
-  #project-modal,
-  #chart-hover-readout {
+  #project-modal {
     display: none !important;
   }
 
@@ -684,11 +603,9 @@ p {
     print-color-adjust: exact;
   }
 
-  /* Cards, analytics, and project rows formatted for paper */
+  /* Cards and project rows formatted for paper */
   .card,
   .skill-group,
-  .analytics-card,
-  .kpi-tile,
   .project-row-item,
   .project-card,
   .project-skills-aside {
@@ -750,9 +667,7 @@ p {
   .skill-badge,
   .lang-swatch,
   .highlights li::before,
-  .capstone,
-  .d3-pie-host svg,
-  .pie-slice {
+  .capstone {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -766,18 +681,6 @@ p {
     background: #f8fafc !important;
     color: #111827 !important;
     border: 1px solid #cbd5e1 !important;
-  }
-
-  .d3-pie-host {
-    max-width: 190px;
-  }
-
-  .pie-center-value {
-    fill: #111827 !important;
-  }
-
-  .pie-center-label {
-    fill: #374151 !important;
   }
 
   /* Footer readable on paper with printed profile URLs */

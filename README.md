@@ -1,6 +1,6 @@
 # Personal Web Portfolio — Pian Kate Legarde
 
-A responsive personal portfolio built for **CIT 240: Open Source Programming** (Option 1: Vanilla Web Stack). It showcases the skills, featured projects, and open source work of **Pian Kate Legarde** (BSIT Software Technology, West Visayas State University–Lambunao Campus) using HTML5, custom CSS3 layered over **Bootstrap 5.3.3**, vanilla JavaScript, and **D3.js**, ready for GitHub Pages.
+A responsive personal portfolio built for **CIT 240: Open Source Programming** (Option 1: Vanilla Web Stack). It showcases the skills, featured projects, and open source work of **Pian Kate Legarde** (BSIT Software Technology, West Visayas State University–Lambunao Campus) using HTML5, custom CSS3 layered over **Bootstrap 5.3.3**, and vanilla JavaScript, ready for GitHub Pages.
 
 ## Profile Links
 
@@ -11,16 +11,13 @@ A responsive personal portfolio built for **CIT 240: Open Source Programming** (
 ## Features
 
 - **Semantic HTML5:** `header`, `nav`, `main`, `section`, `article`, `aside`, and `footer`, plus a skip link and accessible alt text.
-- **Bootstrap 5 + custom CSS:** Bootstrap's grid, navbar, cards, buttons, and badges paired with `style.css` design tokens, CSS Grid/Flexbox layouts, and light/dark `data-bs-theme` color modes.
+- **Bootstrap 5 + custom CSS:** Bootstrap's grid, navbar, cards, buttons, and badges paired with `style.css` design tokens, CSS Grid/Flexbox layouts, light/dark `data-bs-theme` color modes, and a `@media print` paper stylesheet.
 - **Vanilla JavaScript:**
   - Mobile navigation menu toggle (keyboard accessible, closes on `Esc`)
   - Smooth scrolling offset by sticky header + active section indicator
   - Light/dark theme toggle persisted in `localStorage`
   - Project filter by category (`All`, `HTML & CSS`, `JavaScript`, `2024 Projects`)
-  - Live GitHub API repository sync (`@Piankeito`, defaulting to starred repositories)
-- **Data-Driven Analytics & Skill Badges:**
-  - Interactive **D3.js** pie chart and language breakdown table calculating total lines of code (LOC) and language distribution from project metadata
-  - Dynamically generated **Detected skills** badges next to each project card based on detected primary languages
+  - Direct showcase of starred `@Piankeito` repositories with **Source code**, **Live demo** previews, and dynamically generated **Detected skills** badges
 
 ## Project Structure
 
