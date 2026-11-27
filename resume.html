@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume | Pian Kate M. Legarde</title>
+  <meta name="description" content="Curriculum Vitae of Pian Kate M. Legarde — BSIT Software Technology Student, West Visayas State University–Lambunao Campus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FDF4DC;
+      --paper: #FFFDF7;
+      --sidebar: #EFEBF9;
+      --ink: #211A3A;
+      --muted: #544B73;
+      --accent: #5941A9;
+      --border: #CFC8E8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      filter: brightness(0.96);
+    }
+
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(15, 24, 32, 0.08);
+      padding: 2rem;
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .identity-box {
+      background: var(--sidebar);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .identity-box img {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid var(--accent);
+      background: #ffffff;
+    }
+
+    .identity-box h1 {
+      margin: 0;
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .about-box h2 {
+      margin: 0 0 0.5rem;
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    .about-box p {
+      margin: 0 0 1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-list li {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .contact-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 74px;
+    }
+
+    .body-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 2rem;
+      padding-top: 1.5rem;
+    }
+
+    .sec-title {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 0.75rem;
+    }
+
+    .sec-block + .sec-block {
+      margin-top: 1.4rem;
+    }
+
+    .sub-head {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 0.65rem 0 0.15rem;
+      text-transform: uppercase;
+    }
+
+    .entry {
+      margin-bottom: 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .entry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .entry strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .entry-meta,
+    .entry p {
+      margin: 0.1rem 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .plain-list {
+      margin: 0.25rem 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .plain-list li + li {
+      margin-top: 0.28rem;
+    }
+
+    .ref-item {
+      font-size: 0.86rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .ref-item div {
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .top-grid,
+      .body-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sheet {
+        padding: 1.25rem;
+      }
+    }
+
+    @media print {
+      @page {
+        margin: 1.2cm;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .sheet {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        max-width: none;
+      }
+
+      .identity-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="./index.html">&larr; Back to Portfolio</a>
+    <div class="toolbar-actions">
+      <a class="btn" href="./assets/Pian_Kate_Legarde_Resume.pdf" download="Pian_Kate_Legarde_Resume.pdf">Download PDF</a>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="top-grid">
+      <div class="identity-box">
+        <img
+          src="public/assets/aistudio/pian_26480621.png"
+          onerror="this.onerror=null;this.src='./assets/pian.png';"
+          alt="Portrait of Pian Kate M. Legarde"
+          width="148"
+          height="148"
+        >
+        <h1>Pian Kate M.<br>Legarde</h1>
+      </div>
+
+      <div class="about-box">
+        <h2>ABOUT ME</h2>
+        <p>
+          A graduating Bachelor of Science in Information Technology student majoring in Software Technology, with experience in system development, web programming, documentation, and academic research. Familiar with PHP, MySQL, JavaScript, HTML, CSS, and Python, with knowledge of networking and basic database management. Also skilled in graphic and layout design, photography, and visual content creation. Demonstrates leadership, teamwork, and problem-solving skills, with a willingness to learn, improve, and grow professionally in the IT industry.
+        </p>
+        <ul class="contact-list">
+          <li><span class="contact-label">Location</span><span>Barangay Cunarom, Lambunao, Iloilo, Philippines</span></li>
+          <li><span class="contact-label">Phone</span><span>09637646776</span></li>
+          <li><span class="contact-label">Email</span><a href="mailto:piankate.legarde@wvsu.edu.ph">piankate.legarde@wvsu.edu.ph</a></li>
+          <li><span class="contact-label">Languages</span><span>English &bull; Filipino &bull; Hiligaynon</span></li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="body-grid">
+      <aside>
+        <section class="sec-block">
+          <h2 class="sec-title">Education</h2>
+
+          <p class="sub-head">Tertiary</p>
+          <div class="entry">
+            <strong>West Visayas State University – Lambunao Campus</strong>
+            <p>Bachelor of Science in Information Technology</p>
+            <p class="entry-meta">2023–Present</p>
+          </div>
+
+          <p class="sub-head">Secondary</p>
+          <div class="entry">
+            <strong>Lambunao National High School (Senior High School)</strong>
+            <p>Specialized in Computer Systems Servicing, Information and Communications Technology (ICT) Strand, Technical Vocational Livelihood (TVL) Track</p>
+            <p class="entry-meta">2021 – 2023</p>
+          </div>
+          <div class="entry">
+            <strong>Lambunao National High School (Junior High School)</strong>
+            <p>Major in Information and Communications Technology</p>
+            <p class="entry-meta">2017 – 2021</p>
+          </div>
+
+          <p class="sub-head">Primary</p>
+          <div class="entry">
+            <strong>Eliseo Legayada Elementary School</strong>
+            <p class="entry-meta">2012 – 2017</p>
+          </div>
+          <div class="entry">
+            <strong>Don Eugenio Ladrido Memorial Elementary School</strong>
+            <p class="entry-meta">2010 – 2012</p>
+          </div>
+        </section>
+
+        <section class="sec-block">
+          <h2 class="sec-title">Skills</h2>
+          <ul class="plain-list">
+            <li>Leadership</li>
+            <li>Good Communication</li>
+            <li>Problem Solving</li>
+            <li>Flexibility</li>
+            <li>Willingness to Learn</li>
+            <li>Collaborative</li>
+            <li>Time Management</li>
+            <li>Attention to Detail</li>
+          </ul>
+        </section>
+
+        <section class="sec-block">
+          <h2 class="sec-title">Character References</h2>
+          <div class="ref-item">
+            <strong>Name: Isauro S. Sindol Jr.</strong>
+            <div>Position: Director, Information Technology</div>
+            <div>Contact: 09064120265</div>
+          </div>
+          <div class="ref-item">
+            <strong>Name: Lovelyn F. Castro</strong>
+            <div>Position: Instructor III, Information Technology</div>
+            <div>Contact: 09106696539</div>
+          </div>
+          <div class="ref-item">
+            <strong>Name: Noe Jhon N. Sionillo</strong>
+            <div>Position: Division Chair, Information Technology</div>
+            <div>Contact: 09951932449</div>
+          </div>
+        </section>
+      </aside>
+
+      <div>
+        <section class="sec-block">
+          <h2 class="sec-title">Experience</h2>
+          <div class="entry">
+            <div class="entry-row">
+              <strong>Student Immersionist</strong>
+              <span>2023</span>
+            </div>
+            <p>Kings Radio Station | Lambunao, Iloilo, Philippines</p>
+            <ul class="plain-list">
+              <li>
+                Provided technical support by troubleshooting computer hardware, software, printers, and network connectivity issues. Assisted with Windows installation, PC reformatting, router troubleshooting, and office documentation to support daily operations.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="sec-block">
+          <h2 class="sec-title">Seminars and Trainings</h2>
+          <div class="entry">
+            <div class="entry-row">
+              <strong>AI and Emerging Technologies Seminar</strong>
+              <span>2026</span>
+            </div>
+            <p><strong>Institution:</strong> West Visayas State University–Lambunao Campus</p>
+            <p><strong>Topics:</strong> Artificial Intelligence, Cloud Computing, Internet of Things, Blockchain, Cybersecurity, and Robotics.</p>
+          </div>
+          <div class="entry">
+            <div class="entry-row">
+              <strong>Cloud Computing and Data Technologies Seminar</strong>
+              <span>2026</span>
+            </div>
+            <p><strong>Institution:</strong> West Visayas State University–Lambunao Campus</p>
+            <p><strong>Topics:</strong> Cloud service models, cloud deployment models, data technologies, and cloud architecture.</p>
+          </div>
+        </section>
+
+        <section class="sec-block">
+          <h2 class="sec-title">Awards and Achievements</h2>
+          <ul class="plain-list">
+            <li><strong>Senior High School:</strong> Graduated with high honors and was a conduct awardee</li>
+            <li><strong>Junior High School:</strong> Graduated with honors</li>
+            <li><strong>Elementary:</strong> Graduated with honors and was a conduct awardee</li>
+          </ul>
+        </section>
+
+        <section class="sec-block">
+          <h2 class="sec-title">Leadership and Organizational Involvement</h2>
+          <div class="entry">
+            <div class="entry-row"><strong>&bull; ICT Byte Club | President</strong><span>PRESENT</span></div>
+            <p>West Visayas State University–Lambunao Campus</p>
+          </div>
+          <div class="entry">
+            <div class="entry-row"><strong>&bull; School of Information and Communications Technology – Student Council | Volunteer</strong><span>PRESENT</span></div>
+            <p>West Visayas State University–Lambunao Campus</p>
+          </div>
+          <div class="entry">
+            <div class="entry-row"><strong>&bull; ICT Byte Club | Secretary</strong><span>2025–2026</span></div>
+            <p>West Visayas State University–Lambunao Campus</p>
+          </div>
+          <div class="entry">
+            <div class="entry-row"><strong>&bull; ICT Byte Club | Core Member</strong><span>2024–2025</span></div>
+            <p>West Visayas State University–Lambunao Campus</p>
+          </div>
+          <div class="entry">
+            <div class="entry-row"><strong>&bull; ICT Byte Club | Volunteer</strong><span>2023–2024</span></div>
+            <p>West Visayas State University–Lambunao Campus</p>
+          </div>
+          <div class="entry">
+            <div class="entry-row"><strong>&bull; Supreme Student Government | Treasurer</strong><span>2015–2017</span></div>
+            <p>Eliseo Legayada Elementary School</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -15,14 +15,40 @@
   <!-- Bootstrap 5.3.3 CSS then custom styles that override it -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="./style.css">
+  <script src="./assets/vendor/d3.min.js"></script>
 </head>
 <body>
+  <!-- Minimalist Technological Lavender Boxes Background -->
+  <div class="tech-bg-layer" aria-hidden="true">
+    <div class="tech-bg-grid"></div>
+    <span class="tech-box box-1"></span>
+    <span class="tech-box box-2"></span>
+    <span class="tech-box box-3"></span>
+    <span class="tech-box box-4"></span>
+    <span class="tech-box box-5"></span>
+    <span class="tech-box box-6"></span>
+    <span class="tech-box box-7"></span>
+    <span class="tech-box box-8"></span>
+    <span class="tech-box box-9"></span>
+    <span class="tech-box box-10"></span>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg" aria-label="Primary">
       <div class="container">
-        <a class="navbar-brand logo" href="#about" aria-label="Pian Kate Legarde, home">Pian Kate Legarde</a>
+        <a class="navbar-brand logo d-inline-flex align-items-center gap-2" href="#about" aria-label="Pian Kate Legarde, home">
+          <svg class="nav-bot-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            <circle class="bot-antenna-dot" cx="12" cy="2" r="1.5" fill="var(--highlight)"/>
+            <rect x="4" y="6" width="16" height="13" rx="4" stroke="currentColor" stroke-width="1.75"/>
+            <circle class="bot-eye" cx="9.2" cy="12" r="1.4" fill="var(--bs-primary)"/>
+            <circle class="bot-eye" cx="14.8" cy="12" r="1.4" fill="var(--bs-primary)"/>
+            <line x1="9.5" y1="15.7" x2="14.5" y2="15.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Pian Kate Legarde</span>
+        </a>
         <button class="navbar-toggler nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -32,6 +58,7 @@
             <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
             <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
             <li class="nav-item"><a class="nav-link" href="#opensource">Open Source</a></li>
+            <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
             <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
             <li class="nav-item ms-lg-2">
               <button class="btn btn-sm btn-outline-secondary rounded-pill theme-toggle" type="button" aria-pressed="false">Dark mode</button>
@@ -49,9 +76,9 @@
         <div class="row align-items-center g-4 g-lg-5">
           <div class="col-lg-7 order-2 order-lg-1">
             <p class="role">Junior Full-Stack &amp; Open Source Developer · BSIT Software Technology Student</p>
-            <h1 class="display-4">I build web tools you can read, fork, and improve.</h1>
+            <h1 class="display-4">Building the Unknown Into Technological Innovation</h1>
             <p class="lead">
-              I'm <strong>Pian Kate Legarde</strong>, a Bachelor of Science in Information Technology student majoring in Software Technology at West Visayas State University–Lambunao Campus and President of Byte Club. In CIT 240 I learned to ship software the open source way: version control, public code, clear documentation, and community review.
+              I'm <strong>Pian Kate Legarde</strong>, a Bachelor of Science in Information Technology student majoring in Software Technology at West Visayas State University–Lambunao Campus and President of ICT Byte Club 2026. In CIT 240 I learned to ship software the open source way: public code, clear documentation, and community review.
             </p>
             <p>
               <strong>Career goal:</strong> a junior developer or technical systems role where I can contribute to open source while growing my full-stack web, database, and skills—building on hands-on technical immersion experience at King's Radio Station.
@@ -63,14 +90,44 @@
             </div>
           </div>
           <figure class="col-8 col-sm-6 col-lg-5 order-1 order-lg-2 mx-auto hero-photo">
-            <img
-              class="img-fluid rounded-circle"
-              src="public/assets/aistudio/pian_26480621.png"
-              alt="Portrait of Pian Kate Legarde"
-              width="400"
-              height="400"
-              referrerpolicy="no-referrer"
-            >
+            <div class="hero-tech-frame">
+              <svg class="tech-orbit-ring" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+                <circle class="orbit-circle-outer" cx="210" cy="210" r="204" stroke="currentColor" stroke-width="1" stroke-dasharray="4 10"/>
+                <circle class="orbit-circle-inner" cx="210" cy="210" r="190" stroke="var(--bs-primary)" stroke-width="1.25" stroke-dasharray="28 18 6 18"/>
+              </svg>
+              <img
+                class="img-fluid rounded-circle"
+                src="public/assets/aistudio/pian_26480621.png"
+                onerror="this.onerror=null;this.src='./assets/pian.png';"
+                alt="Portrait of Pian Kate Legarde"
+                width="400"
+                height="400"
+                referrerpolicy="no-referrer"
+              >
+              <!-- Minimalist Animated Robot Companion -->
+              <button type="button" class="mini-bot-companion" id="hero-bot-btn" aria-label="Interactive minimalist robot companion">
+                <svg class="mini-bot-svg" width="54" height="58" viewBox="0 0 54 58" fill="none" aria-hidden="true">
+                  <g class="bot-float-group">
+                    <g class="bot-antenna-group">
+                      <line x1="27" y1="6" x2="27" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      <circle class="bot-antenna-dot" cx="27" cy="5" r="3" fill="var(--highlight)"/>
+                    </g>
+                    <rect x="8" y="14" width="38" height="26" rx="9" fill="var(--surface)" stroke="var(--bs-primary)" stroke-width="2"/>
+                    <rect x="14" y="20" width="26" height="14" rx="5" fill="var(--alt)"/>
+                    <g class="bot-eyes-group">
+                      <rect class="bot-eye-led" x="19" y="24" width="4.5" height="6" rx="2.2" fill="var(--bs-primary)"/>
+                      <rect class="bot-eye-led" x="30.5" y="24" width="4.5" height="6" rx="2.2" fill="var(--bs-primary)"/>
+                    </g>
+                    <line x1="4" y1="27" x2="8" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="46" y1="27" x2="50" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="17" y="42" width="20" height="9" rx="4.5" fill="var(--surface)" stroke="currentColor" stroke-width="1.75"/>
+                    <circle cx="23" cy="46.5" r="1.2" fill="var(--highlight)"/>
+                    <circle cx="31" cy="46.5" r="1.2" fill="var(--bs-primary)"/>
+                  </g>
+                </svg>
+                <span class="mini-bot-tag font-monospace" id="hero-bot-status">BOT.01 // ONLINE</span>
+              </button>
+            </div>
           </figure>
         </div>
       </div>
@@ -79,6 +136,7 @@
     <!-- Skills -->
     <section id="skills" class="section">
       <div class="container">
+        <p class="section-kicker font-monospace mb-1">01 // CAPABILITIES</p>
         <h2>Technical skills</h2>
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
           <div class="col">
@@ -148,6 +206,7 @@
       <div class="container">
         <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
           <div>
+            <p class="section-kicker font-monospace mb-1">02 // REPOSITORIES</p>
             <h2 class="mb-1">Featured projects</h2>
             <p class="text-body-secondary mb-0">
               Synced with starred GitHub repositories (<a href="https://github.com/Piankeito" target="_blank" rel="noopener noreferrer">@Piankeito</a>) with live language analytics and per-repository skill badges.
@@ -161,8 +220,8 @@
           </div>
         </div>
 
-        <!-- GitHub Sync Bar -->
-        <div class="card mb-4 github-sync-card">
+        <!-- GitHub Sync Bar (hidden from view while keeping initial GitHub sync active) -->
+        <div class="card mb-4 github-sync-card d-none" hidden>
           <div class="card-body d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
             <div class="d-flex flex-wrap align-items-center gap-2">
               <label class="fw-semibold small mb-0" for="github-username-input">GitHub Sync:</label>
@@ -268,48 +327,322 @@
       </div>
     </section>
 
-    <!-- Open Source & Capstone -->
+    <!-- Capstone & Open Source -->
     <section id="opensource" class="section">
       <div class="container">
-        <h2>Open source &amp; capstone showcase</h2>
-        <div class="row g-4 mb-4">
-          <div class="col-md-6">
-            <article class="card h-100 project-card">
-              <img class="card-img-top" src="./assets/project4.svg" alt="Pull request with documentation improvements" loading="lazy" width="640" height="400">
-              <div class="card-body d-flex flex-column">
-                <h3 class="card-title">Documentation &amp; Byte Club workflows</h3>
-                <p class="card-text">Led WVSU–Lambunao Byte Club open-source workshops covering clean README documentation, Conventional Commits, and pull-request peer reviews for student projects.</p>
-                <div class="mt-auto">
-                  <a class="btn btn-sm btn-outline-primary" href="https://github.com/Piankeito" target="_blank" rel="noopener noreferrer">View GitHub profile</a>
-                </div>
-              </div>
-            </article>
+        <div class="row align-items-end g-4 pb-4 mb-4 border-bottom">
+          <div class="col-lg-6">
+            <p class="section-kicker font-monospace mb-2">03 // BSIT CAPSTONE &amp; OPEN SOURCE</p>
+            <h2 class="mb-0 capstone-section-title">FaithPoint Capstone &amp; Systems Engineering</h2>
           </div>
-          <div class="col-md-6">
-            <article class="card h-100 project-card capstone">
-              <div class="card-body d-flex flex-column">
-                <h3 class="card-title">CIT 240 capstone: this portfolio</h3>
-                <p class="card-text">Built with semantic HTML5, custom CSS Grid and Flexbox layered over Bootstrap 5.3, vanilla JavaScript, live GitHub REST API sync (@Piankeito), dynamic repository skill badges, and a D3.js language distribution pie chart.</p>
-                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-3">
-                  <li class="badge tag">HTML5</li>
-                  <li class="badge tag">CSS3</li>
-                  <li class="badge tag">Bootstrap 5</li>
-                  <li class="badge tag">JavaScript</li>
-                  <li class="badge tag">D3.js</li>
-                  <li class="badge tag">GitHub Pages</li>
-                </ul>
-                <div class="mt-auto">
-                  <a class="btn btn-sm btn-primary" href="https://github.com/Piankeito/LEGARDER_CIT240_FINAL-PROJECT" target="_blank" rel="noopener noreferrer">View repository</a>
-                </div>
-              </div>
-            </article>
+          <div class="col-lg-6">
+            <p class="text-body-secondary mb-0">
+              Serving as <strong>Project Leader, System Analyst, and Programmer</strong> for our FaithPoint parish analytics capstone—responsible for system architecture, full-stack implementation, and every logical computation and algorithm alongside CIT 240 open-source coursework.
+            </p>
           </div>
         </div>
-        <ul class="highlights">
-          <li>Practiced the fork, branch, commit, pull request workflow.</li>
-          <li>Chose and applied open source licenses (MIT, GPL) to my projects.</li>
-          <li>Wrote README files and contribution guides for each repository.</li>
-        </ul>
+
+        <article class="card capstone-feature-card">
+          <div class="card-body p-4 p-lg-5">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-7">
+                <p class="small fw-semibold mb-1 capstone-eyebrow">
+                  BSIT Capstone Project · West Visayas State University – Lambunao Campus
+                </p>
+                <p class="small font-monospace fw-semibold mb-3 capstone-role-line">
+                  Project Leader · System Analyst · Programmer (Core Algorithms &amp; Logic)
+                </p>
+                <h3 class="capstone-main-title mb-3">
+                  FaithPoint: Development of Parish Data Analytics-Based System for Collection, Sacramental, and Mausoleum Records
+                </h3>
+                <p class="text-body-secondary mb-4">
+                  Directed the team as Project Leader while serving as System Analyst and Programmer—architecting the system workflows and coding all logical computations and algorithms behind automated parish financial aggregations, sacramental record indexing, and mausoleum occupancy analytics.
+                </p>
+                <p class="small font-monospace text-body-secondary mb-0 capstone-meta-strip">
+                  System Analysis &amp; ERD · Logical Computations &amp; Algorithms · Full-Stack Programming
+                </p>
+              </div>
+
+              <div class="col-lg-5 d-flex flex-column gap-3">
+                <div class="capstone-module-card mod-primary">
+                  <h4 class="h6 fw-bold mb-1">Collection Analytics</h4>
+                  <p class="small text-body-secondary mb-0">
+                    Aggregation algorithms and financial computation logic for parish offerings, tithes, fund tracking, and analytics trends.
+                  </p>
+                </div>
+                <div class="capstone-module-card mod-accent">
+                  <h4 class="h6 fw-bold mb-1">Sacramental Records</h4>
+                  <p class="small text-body-secondary mb-0">
+                    Indexing logic, validation rules, archival workflows, and automated lookup algorithms for baptism, confirmation, and marriage registries.
+                  </p>
+                </div>
+                <div class="capstone-module-card mod-highlight">
+                  <h4 class="h6 fw-bold mb-1">Mausoleum Records</h4>
+                  <p class="small text-body-secondary mb-0">
+                    Occupancy computation algorithms, lot and niche allocation logic, interment history logs, and availability analytics.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Resume / Curriculum Vitae -->
+    <section id="resume" class="section alt">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+          <div>
+            <p class="section-kicker font-monospace mb-1">04 // CURRICULUM VITAE</p>
+            <h2 class="mb-1">Resume</h2>
+            <p class="text-body-secondary mb-0">
+              Academic background, technical immersion, seminars, leadership, and character references.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2 resume-actions">
+            <a
+              class="btn btn-primary btn-sm"
+              href="./assets/Pian_Kate_Legarde_Resume.pdf"
+              download="Pian_Kate_Legarde_Resume.pdf"
+            >Download PDF</a>
+            <a
+              class="btn btn-outline-primary btn-sm"
+              href="./resume.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Open Printable Resume</a>
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm"
+              id="resume-print-btn"
+            >Print Resume</button>
+          </div>
+        </div>
+
+        <article class="card resume-sheet-card">
+          <div class="card-body p-4 p-lg-5">
+            <!-- Header: Portrait + Name & About Me -->
+            <div class="resume-top-grid pb-4 mb-4 border-bottom">
+              <div class="resume-identity-box">
+                <img
+                  src="public/assets/aistudio/pian_26480621.png"
+                  onerror="this.onerror=null;this.src='./assets/pian.png';"
+                  alt="Portrait of Pian Kate M. Legarde"
+                  width="140"
+                  height="140"
+                  referrerpolicy="no-referrer"
+                >
+                <h3 class="resume-name mb-0">Pian Kate M. Legarde</h3>
+              </div>
+
+              <div class="resume-about-box">
+                <h4 class="resume-section-label">About Me</h4>
+                <p class="text-body-secondary mb-3">
+                  A graduating Bachelor of Science in Information Technology student majoring in Software Technology, with experience in system development, web programming, documentation, and academic research. Familiar with PHP, MySQL, JavaScript, HTML, CSS, and Python, with knowledge of networking and basic database management. Also skilled in graphic and layout design, photography, and visual content creation. Demonstrates leadership, teamwork, and problem-solving skills, with a willingness to learn, improve, and grow professionally in the IT industry.
+                </p>
+                <ul class="resume-contact-list list-unstyled mb-0">
+                  <li>
+                    <span class="resume-contact-key font-monospace">LOC</span>
+                    <span>Barangay Cunarom, Lambunao, Iloilo, Philippines</span>
+                  </li>
+                  <li>
+                    <span class="resume-contact-key font-monospace">TEL</span>
+                    <a href="tel:09637646776">09637646776</a>
+                  </li>
+                  <li>
+                    <span class="resume-contact-key font-monospace">MAIL</span>
+                    <a href="mailto:piankate.legarde@wvsu.edu.ph">piankate.legarde@wvsu.edu.ph</a>
+                  </li>
+                  <li>
+                    <span class="resume-contact-key font-monospace">LANG</span>
+                    <span>English &middot; Filipino &middot; Hiligaynon</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Main Two-Column Body -->
+            <div class="resume-body-grid">
+              <!-- Left Column: Education, Skills, Character References -->
+              <aside class="resume-sidebar">
+                <div class="resume-block">
+                  <h4 class="resume-section-label">Education</h4>
+
+                  <p class="resume-subhead">Tertiary</p>
+                  <div class="resume-entry">
+                    <p class="resume-entry-title mb-0">West Visayas State University – Lambunao Campus</p>
+                    <p class="resume-entry-meta mb-0">Bachelor of Science in Information Technology</p>
+                    <p class="resume-entry-year font-monospace mb-0">2023–Present</p>
+                  </div>
+
+                  <p class="resume-subhead mt-3">Secondary</p>
+                  <div class="resume-entry">
+                    <p class="resume-entry-title mb-0">Lambunao National High School (Senior High School)</p>
+                    <p class="resume-entry-meta mb-0">
+                      Specialized in Computer Systems Servicing, Information and Communications Technology (ICT) Strand, Technical Vocational Livelihood (TVL) Track
+                    </p>
+                    <p class="resume-entry-year font-monospace mb-0">2021 – 2023</p>
+                  </div>
+                  <div class="resume-entry">
+                    <p class="resume-entry-title mb-0">Lambunao National High School (Junior High School)</p>
+                    <p class="resume-entry-meta mb-0">Major in Information and Communications Technology</p>
+                    <p class="resume-entry-year font-monospace mb-0">2017 – 2021</p>
+                  </div>
+
+                  <p class="resume-subhead mt-3">Primary</p>
+                  <div class="resume-entry">
+                    <p class="resume-entry-title mb-0">Eliseo Legayada Elementary School</p>
+                    <p class="resume-entry-year font-monospace mb-0">2012 – 2017</p>
+                  </div>
+                  <div class="resume-entry">
+                    <p class="resume-entry-title mb-0">Don Eugenio Ladrido Memorial Elementary School</p>
+                    <p class="resume-entry-year font-monospace mb-0">2010 – 2012</p>
+                  </div>
+                </div>
+
+                <div class="resume-block">
+                  <h4 class="resume-section-label">Skills</h4>
+                  <ul class="resume-bullets mb-0">
+                    <li>Leadership</li>
+                    <li>Good Communication</li>
+                    <li>Problem Solving</li>
+                    <li>Flexibility</li>
+                    <li>Willingness to Learn</li>
+                    <li>Collaborative</li>
+                    <li>Time Management</li>
+                    <li>Attention to Detail</li>
+                  </ul>
+                </div>
+
+                <div class="resume-block">
+                  <h4 class="resume-section-label">Character References</h4>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="resume-ref-card">
+                      <p class="mb-0"><strong>Name:</strong> Isauro S. Sindol Jr.</p>
+                      <p class="mb-0"><strong>Position:</strong> Director, Information Technology</p>
+                      <p class="mb-0"><strong>Contact:</strong> <a href="tel:09064120265">09064120265</a></p>
+                    </div>
+                    <div class="resume-ref-card">
+                      <p class="mb-0"><strong>Name:</strong> Lovelyn F. Castro</p>
+                      <p class="mb-0"><strong>Position:</strong> Instructor III, Information Technology</p>
+                      <p class="mb-0"><strong>Contact:</strong> <a href="tel:09106696539">09106696539</a></p>
+                    </div>
+                    <div class="resume-ref-card">
+                      <p class="mb-0"><strong>Name:</strong> Noe Jhon N. Sionillo</p>
+                      <p class="mb-0"><strong>Position:</strong> Division Chair, Information Technology</p>
+                      <p class="mb-0"><strong>Contact:</strong> <a href="tel:09951932449">09951932449</a></p>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Right Column: Experience, Seminars, Awards, Leadership -->
+              <div class="resume-main">
+                <div class="resume-block">
+                  <h4 class="resume-section-label">Experience</h4>
+                  <div class="resume-row-head">
+                    <strong class="resume-item-title">Student Immersionist</strong>
+                    <span class="resume-year-pill font-monospace">2023</span>
+                  </div>
+                  <p class="resume-org mb-2">Kings Radio Station | Lambunao, Iloilo, Philippines</p>
+                  <ul class="resume-bullets mb-0">
+                    <li>
+                      Provided technical support by troubleshooting computer hardware, software, printers, and network connectivity issues. Assisted with Windows installation, PC reformatting, router troubleshooting, and office documentation to support daily operations.
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="resume-block">
+                  <h4 class="resume-section-label">Seminars and Trainings</h4>
+
+                  <div class="resume-entry">
+                    <div class="resume-row-head">
+                      <strong class="resume-item-title">AI and Emerging Technologies Seminar</strong>
+                      <span class="resume-year-pill font-monospace">2026</span>
+                    </div>
+                    <p class="resume-entry-meta mb-1">
+                      <strong>Institution:</strong> West Visayas State University–Lambunao Campus
+                    </p>
+                    <p class="resume-entry-meta mb-0">
+                      <strong>Topics:</strong> Artificial Intelligence, Cloud Computing, Internet of Things, Blockchain, Cybersecurity, and Robotics.
+                    </p>
+                  </div>
+
+                  <div class="resume-entry">
+                    <div class="resume-row-head">
+                      <strong class="resume-item-title">Cloud Computing and Data Technologies Seminar</strong>
+                      <span class="resume-year-pill font-monospace">2026</span>
+                    </div>
+                    <p class="resume-entry-meta mb-1">
+                      <strong>Institution:</strong> West Visayas State University–Lambunao Campus
+                    </p>
+                    <p class="resume-entry-meta mb-0">
+                      <strong>Topics:</strong> Cloud service models, cloud deployment models, data technologies, and cloud architecture.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="resume-block">
+                  <h4 class="resume-section-label">Awards and Achievements</h4>
+                  <ul class="resume-bullets mb-0">
+                    <li><strong>Senior High School:</strong> Graduated with high honors and was a conduct awardee</li>
+                    <li><strong>Junior High School:</strong> Graduated with honors</li>
+                    <li><strong>Elementary:</strong> Graduated with honors and was a conduct awardee</li>
+                  </ul>
+                </div>
+
+                <div class="resume-block mb-0">
+                  <h4 class="resume-section-label">Leadership and Organizational Involvement</h4>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="resume-lead-item">
+                      <div class="resume-row-head">
+                        <strong>ICT Byte Club | President</strong>
+                        <span class="resume-year-pill font-monospace">PRESENT</span>
+                      </div>
+                      <p class="resume-entry-meta mb-0">West Visayas State University–Lambunao Campus</p>
+                    </div>
+                    <div class="resume-lead-item">
+                      <div class="resume-row-head">
+                        <strong>School of Information and Communications Technology – Student Council | Volunteer</strong>
+                        <span class="resume-year-pill font-monospace">PRESENT</span>
+                      </div>
+                      <p class="resume-entry-meta mb-0">West Visayas State University–Lambunao Campus</p>
+                    </div>
+                    <div class="resume-lead-item">
+                      <div class="resume-row-head">
+                        <strong>ICT Byte Club | Secretary</strong>
+                        <span class="resume-year-pill font-monospace">2025–2026</span>
+                      </div>
+                      <p class="resume-entry-meta mb-0">West Visayas State University–Lambunao Campus</p>
+                    </div>
+                    <div class="resume-lead-item">
+                      <div class="resume-row-head">
+                        <strong>ICT Byte Club | Core Member</strong>
+                        <span class="resume-year-pill font-monospace">2024–2025</span>
+                      </div>
+                      <p class="resume-entry-meta mb-0">West Visayas State University–Lambunao Campus</p>
+                    </div>
+                    <div class="resume-lead-item">
+                      <div class="resume-row-head">
+                        <strong>ICT Byte Club | Volunteer</strong>
+                        <span class="resume-year-pill font-monospace">2023–2024</span>
+                      </div>
+                      <p class="resume-entry-meta mb-0">West Visayas State University–Lambunao Campus</p>
+                    </div>
+                    <div class="resume-lead-item">
+                      <div class="resume-row-head">
+                        <strong>Supreme Student Government | Treasurer</strong>
+                        <span class="resume-year-pill font-monospace">2015–2017</span>
+                      </div>
+                      <p class="resume-entry-meta mb-0">Eliseo Legayada Elementary School</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   </main>

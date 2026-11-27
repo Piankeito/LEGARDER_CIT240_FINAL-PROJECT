@@ -31,6 +31,11 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(rootAssets)) {
             fs.cpSync(rootAssets, distRootAssets, {recursive: true, force: true});
           }
+          const rootResume = path.resolve(__dirname, 'resume.html');
+          const distResume = path.resolve(distDir, 'resume.html');
+          if (fs.existsSync(distDir) && fs.existsSync(rootResume)) {
+            fs.copyFileSync(rootResume, distResume);
+          }
         },
       },
     ],
