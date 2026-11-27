@@ -1,0 +1,128 @@
+/* Custom design layer. Loaded AFTER Bootstrap so it overrides Bootstrap's defaults. */
+
+/* ===== Theme tokens mapped onto Bootstrap variables ===== */
+:root {
+  --highlight: #e0a526;
+  --font-head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --bs-body-font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-line-height: 1.65;
+}
+[data-bs-theme="light"] {
+  --bs-body-bg: #eef1f4;
+  --bs-body-color: #14202b;
+  --bs-secondary-color: #4a5a68;
+  --bs-border-color: #c7d1d9;
+  --bs-primary: #0b6b6b;
+  --bs-primary-rgb: 11, 107, 107;
+  --bs-link-color: #0b6b6b;
+  --bs-link-color-rgb: 11, 107, 107;
+  --bs-link-hover-color: #084f4f;
+  --surface: #ffffff;
+  --alt: #e3e9ee;
+  --on-primary: #ffffff;
+}
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0f1820;
+  --bs-body-color: #e8eef3;
+  --bs-secondary-color: #a3b3c0;
+  --bs-border-color: #2a3b49;
+  --bs-primary: #4fd1c5;
+  --bs-primary-rgb: 79, 209, 197;
+  --bs-link-color: #4fd1c5;
+  --bs-link-color-rgb: 79, 209, 197;
+  --bs-link-hover-color: #8ae8df;
+  --surface: #172430;
+  --alt: #121f29;
+  --on-primary: #08201e;
+}
+
+/* ===== Base ===== */
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; letter-spacing: -.01em; }
+h1 { font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; margin-bottom: 1.25rem; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { max-width: 68ch; }
+:focus-visible { outline: 3px solid var(--highlight) !important; outline-offset: 2px; box-shadow: none !important; }
+.skip-link { position: absolute; left: -999px; top: 0; z-index: 2000; background: var(--bs-primary); color: var(--on-primary); padding: .6rem 1rem; }
+.skip-link:focus { left: 0; }
+.section { padding: 3.5rem 0; }
+.section.alt { background: var(--alt); }
+
+/* ===== Bootstrap component overrides ===== */
+.btn-primary {
+  --bs-btn-bg: var(--bs-primary); --bs-btn-border-color: var(--bs-primary); --bs-btn-color: var(--on-primary);
+  --bs-btn-hover-bg: var(--bs-link-hover-color); --bs-btn-hover-border-color: var(--bs-link-hover-color); --bs-btn-hover-color: var(--on-primary);
+  --bs-btn-active-bg: var(--bs-link-hover-color); --bs-btn-active-border-color: var(--bs-link-hover-color); --bs-btn-active-color: var(--on-primary);
+  font-weight: 600;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--bs-primary); --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: var(--bs-primary); --bs-btn-hover-border-color: var(--bs-primary); --bs-btn-hover-color: var(--on-primary);
+  --bs-btn-active-bg: var(--bs-primary); --bs-btn-active-border-color: var(--bs-primary); --bs-btn-active-color: var(--on-primary);
+  font-weight: 600;
+}
+.btn-link { --bs-btn-color: var(--bs-link-color); --bs-btn-hover-color: var(--bs-link-hover-color); font-weight: 600; }
+.card { --bs-card-bg: var(--surface); --bs-card-border-color: var(--bs-border-color); --bs-card-cap-bg: transparent; --bs-card-border-radius: 12px; --bs-card-inner-border-radius: 11px; }
+
+/* ===== Navbar ===== */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--bs-border-color); z-index: 1030; }
+.navbar { --bs-navbar-padding-y: .7rem; }
+.logo { font-family: var(--font-head); font-weight: 800; font-size: 1.35rem; color: var(--bs-body-color); }
+.navbar .nav-link { font-weight: 500; color: var(--bs-body-color); border-radius: 6px; padding: .5rem .75rem; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--bs-primary); background: var(--alt); }
+.navbar-toggler { border-color: var(--bs-border-color); }
+[data-bs-theme="dark"] .navbar-toggler-icon { filter: invert(1); }
+
+/* ===== Hero ===== */
+.hero { padding: 2.5rem 0 3.5rem; }
+.role { font-weight: 600; color: var(--bs-primary); margin-bottom: .5rem; }
+.hero-photo { margin: 0; }
+.hero-photo img { border: 5px solid var(--highlight); aspect-ratio: 1; object-fit: cover; }
+
+/* ===== Badges ===== */
+.skill-badge { background: var(--alt); color: var(--bs-body-color); border: 1px solid var(--bs-border-color); font-weight: 500; font-size: .88rem; padding: .35rem .7rem; }
+.tag { background: var(--bs-primary); color: var(--on-primary); font-weight: 600; }
+
+/* ===== Project cards ===== */
+.project-card .card-title { margin-bottom: .5rem; }
+.project-card .card-text { color: var(--bs-secondary-color); }
+.project-card { transition: box-shadow .2s ease; }
+.project-card:hover { box-shadow: 0 .5rem 1.25rem rgba(var(--bs-primary-rgb), .18); }
+.capstone { border-left: 6px solid var(--highlight); }
+.filter-btn.active { background: var(--bs-primary); color: var(--on-primary); }
+
+/* ===== Highlights list (CSS Grid) ===== */
+.highlights { display: grid; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.highlights li { position: relative; padding-left: 1.4rem; }
+.highlights li::before { content: ""; position: absolute; left: 0; top: .65em; width: .6rem; height: .6rem; background: var(--highlight); border-radius: 2px; }
+
+/* ===== Footer ===== */
+.site-footer { background: #0f1820; color: #e8eef3; padding: 3rem 0 1.5rem; }
+.site-footer a { color: #7fe3d8; }
+.copyright { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid #2a3b49; font-size: .9rem; color: #a3b3c0; max-width: none; }
+
+/* ===== Responsive breakpoints (match Bootstrap's sm / lg) ===== */
+@media (min-width: 576px) {
+  .section { padding: 4rem 0; }
+  .highlights { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 992px) {
+  .hero { padding: 4rem 0 5rem; }
+  .section { padding: 5rem 0; }
+  .highlights { grid-template-columns: repeat(3, 1fr); gap: 1rem 2rem; }
+  .hero-photo { max-width: 380px; margin-left: auto; }
+}
+@media (max-width: 991.98px) {
+  .navbar-collapse { padding-top: .5rem; }
+  .navbar-nav .theme-toggle { margin-top: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ===== Fixes: image sizing and heading weight over Bootstrap defaults ===== */
+.card-img-top { height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.display-4 { font-weight: 800; font-size: clamp(2.2rem, 6vw, 3.5rem); }
+.lead { font-weight: 400; font-size: 1.15rem; }

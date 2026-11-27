@@ -1,6 +1,6 @@
 {
-  "name": "Piankate Legarde — CIT 240 Portfolio",
-  "description": "Personal web portfolio for Piankate Legarde built with semantic HTML5, responsive CSS3, and vanilla JavaScript for CIT 240: Open Source Programming.",
+  "name": "Pian Kate Legarde — CIT 240 Portfolio",
+  "description": "Personal web portfolio for Pian Kate Legarde (@PianKate) built with semantic HTML5, responsive CSS3, vanilla JavaScript, and D3.js for CIT 240: Open Source Programming.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,224 +1,981 @@
+import * as d3 from "d3";
+
 /**
- * CIT 240 Personal Portfolio — Vanilla JavaScript Interactivity
- * Handles mobile menu toggle, smooth scrolling, active section tracking,
- * Light/Dark theme persistence, project category filtering, interactive
- * live demo modal, email copy, and contact form validation.
+ * Portfolio interactivity:
+ * - Mobile menu toggle & smooth scrolling
+ * - IntersectionObserver active nav link
+ * - Bootstrap data-bs-theme light/dark toggle
+ * - Project category filter + live GitHub API sync (@PianKate)
+ * - Data-driven codebase statistics + interactive D3.js pie chart
+ * - Dynamically generated skill badges next to each project card
  */
 
-const PROJECT_DETAILS = {
-  looma: {
-    kicker: "Open Source · CLI & Tooling · 2026",
-    title: "Looma CLI — Git Commit & Changelog Linter",
-    image: "./assets/project1.svg",
-    imageAlt: "Looma CLI terminal commit validation screenshot",
-    description:
-      "A Python CLI tool built to enforce Conventional Commits across collaborative student repositories. Automatically verifies commit subjects, flags missing scopes, and generates structured Markdown release notes.",
-    stack: "Python · Click · Git · Pytest",
-    githubUrl: "https://github.com/piankatelegarde/looma-cli",
-    demoType: "commit-linter",
-  },
-  harbordb: {
-    kicker: "Open Source · Web Systems · 2026",
-    title: "HarborDB — Lightweight MySQL Schema Visualizer",
-    image: "./assets/project2.svg",
-    imageAlt: "HarborDB entity relationship diagrammer screenshot",
-    description:
-      "Client-side SQL DDL visualizer tailored for database courses. Parses CREATE TABLE statements into interactive entity relationship cards with primary and foreign key inspection.",
-    stack: "JavaScript · HTML5 · PHP · MySQL",
-    githubUrl: "https://github.com/piankatelegarde/harbordb",
-    demoType: "schema-inspector",
-  },
-  transit: {
-    kicker: "Web Systems · CIT 240 Capstone · 2026",
-    title: "Iloilo Campus Transit & Schedule Board",
-    image: "./assets/project3.svg",
-    imageAlt: "Iloilo Campus Transit Board route schedule screenshot",
-    description:
-      "Mobile-first commuter timetable connecting WVSU Main Campus, La Paz, and Jaro routes. Designed with offline-friendly JSON route data, tabular schedules, and accessible keyboard navigation.",
-    stack: "HTML5 · CSS3 Grid · Vanilla JS · JSON",
-    githubUrl: "https://github.com/piankatelegarde/iloilo-campus-transit",
-    demoType: "transit-board",
-  },
-  docuforge: {
-    kicker: "Open Source · CLI & Tooling · 2025",
-    title: "DocuForge — Markdown-to-Static-Site Builder",
-    image: "./assets/project4.svg",
-    imageAlt: "DocuForge Markdown static site generator screenshot",
-    description:
-      "Minimal static documentation builder converting local Markdown lab notes into semantic HTML5 websites with zero client runtime overhead and automated GitHub Pages output.",
-    stack: "Node.js · Vanilla JS · Docker · GitHub Actions",
-    githubUrl: "https://github.com/piankatelegarde/docuforge",
-    demoType: "markdown-preview",
-  },
+const DEFAULT_GITHUB_HANDLE = "Piankeito";
+
+const KNOWN_REPO_SUMMARIES = {
+  HusbandryF:
+    "2024 multi-page animal & pet care website featuring home, pets showcase, services, about, and contact pages built with semantic HTML5 and custom CSS3.",
+  finalcalc:
+    "2024 interactive web calculator ('Functional Calculi') combining structured HTML markup with vanilla JavaScript expression handling in cal.js.",
+  Finalactivity:
+    "2024 dual-panel Sign-In and Log-In form web interface built as a clean HTML5 layout and form validation activity.",
+  cit206finalproject:
+    "2024 CIT 206 final web portfolio ('Keito's Portfolio') styled with Bootstrap CSS alongside custom home and navigation stylesheets.",
+  LEGARDER_CIT240_FINAL_PROJECT:
+    "CIT 240 Open Source Programming capstone portfolio with live GitHub REST API sync, D3.js language distribution pie chart, and dynamic skill badges.",
 };
 
+const FEATURED_PROJECTS = [
+  {
+    id: "gh-876539835",
+    title: "HusbandryF (1 ★)",
+    category: ["html-css", "archive-2024"],
+    image: "./assets/project1.svg",
+    imageAlt: "Preview of the HusbandryF multi-page web project",
+    description: KNOWN_REPO_SUMMARIES.HusbandryF,
+    githubUrl: "https://github.com/Piankeito/HusbandryF",
+    liveUrl: "",
+    languages: {
+      HTML: 867,
+      CSS: 433,
+    },
+  },
+  {
+    id: "gh-903704568",
+    title: "cit206finalproject (1 ★)",
+    category: ["html-css", "archive-2024"],
+    image: "./assets/project2.svg",
+    imageAlt: "Preview of the cit206finalproject web portfolio",
+    description: KNOWN_REPO_SUMMARIES.cit206finalproject,
+    githubUrl: "https://github.com/Piankeito/cit206finalproject",
+    liveUrl: "",
+    languages: {
+      HTML: 190,
+      CSS: 129,
+    },
+  },
+  {
+    id: "gh-897982029",
+    title: "finalcalc (1 ★)",
+    category: ["html-css", "javascript", "archive-2024"],
+    image: "./assets/project3.svg",
+    imageAlt: "Preview of the finalcalc JavaScript calculator project",
+    description: KNOWN_REPO_SUMMARIES.finalcalc,
+    githubUrl: "https://github.com/Piankeito/finalcalc",
+    liveUrl: "",
+    languages: {
+      HTML: 96,
+      JavaScript: 10,
+    },
+  },
+  {
+    id: "gh-900276744",
+    title: "Finalactivity (1 ★)",
+    category: ["html-css", "archive-2024"],
+    image: "./assets/project4.svg",
+    imageAlt: "Preview of the Finalactivity Sign-In and Log-In form project",
+    description: KNOWN_REPO_SUMMARIES.Finalactivity,
+    githubUrl: "https://github.com/Piankeito/Finalactivity",
+    liveUrl: "",
+    languages: {
+      HTML: 96,
+    },
+  },
+  {
+    id: "gh-1474243562",
+    title: "LEGARDER_CIT240_FINAL-PROJECT (1 ★)",
+    category: ["html-css", "javascript"],
+    image: "./assets/project1.svg",
+    imageAlt: "Preview of the CIT 240 final portfolio project",
+    description: KNOWN_REPO_SUMMARIES.LEGARDER_CIT240_FINAL_PROJECT,
+    githubUrl: "https://github.com/Piankeito/LEGARDER_CIT240_FINAL-PROJECT",
+    liveUrl: "",
+    languages: {
+      HTML: 1008,
+      CSS: 752,
+      JavaScript: 522,
+      TypeScript: 58,
+    },
+  },
+];
+
+const LANGUAGE_PALETTE = [
+  "#0b6b6b",
+  "#e0a526",
+  "#2563eb",
+  "#4fd1c5",
+  "#d97706",
+  "#6366f1",
+  "#e11d48",
+  "#475569",
+];
+
+const SKILL_DOMAIN_MAP = {
+  HTML: "Semantic Markup",
+  CSS: "Responsive Styling",
+  JavaScript: "Interactive DOM",
+  TypeScript: "Typed Web Logic",
+  PHP: "Server Logic",
+  MySQL: "Relational Data",
+  SQL: "Database Queries",
+  Python: "Scripting & CLI",
+  Shell: "Bash Automation",
+  Dockerfile: "Containers",
+  Markdown: "Documentation",
+  Java: "OOP Systems",
+};
+
+let activeProjects = [...FEATURED_PROJECTS];
+let activeFilter = "all";
+let activeSourceMode = "portfolio"; // "portfolio" | "github"
+let currentGithubHandle = DEFAULT_GITHUB_HANDLE;
+let pinnedLanguage = null;
+let sliceHighlightHandler = null;
+
 document.addEventListener("DOMContentLoaded", () => {
-  initImageFallbacks();
-  initThemeToggle();
-  initMobileNavigation();
-  initSmoothScrollAndActiveNav();
-  initProjectFilters();
-  initProjectModal();
-  initEmailCopy();
-  initContactForm();
-});
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".navbar-toggler");
+  const nav = document.getElementById("primary-nav");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* 1. Resilient Image Fallbacks */
-function initImageFallbacks() {
-  const images = document.querySelectorAll("img");
-  images.forEach((img) => {
-    img.addEventListener("error", () => {
-      const parent = img.closest(".portrait-frame, .project-media");
-      if (parent) {
-        parent.classList.add("is-broken");
-      }
-      img.style.display = "none";
+  /* ---- Mobile navigation menu ---- */
+  function setMenu(open) {
+    if (!nav || !toggle) return;
+    nav.classList.toggle("show", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
     });
-  });
-}
-
-/* 2. Light / Dark Theme Toggle */
-function initThemeToggle() {
-  const root = document.documentElement;
-  const toggleBtn = document.getElementById("theme-toggle");
-  const label = document.getElementById("theme-label");
-  if (!toggleBtn || !label) return;
-
-  const savedTheme = localStorage.getItem("portfolio-theme");
-  const prefersDark =
-    window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-  const applyTheme = (theme) => {
-    const isDark = theme === "dark";
-    root.classList.toggle("dark", isDark);
-    toggleBtn.setAttribute("aria-pressed", String(isDark));
-    toggleBtn.setAttribute(
-      "aria-label",
-      isDark ? "Switch to light theme" : "Switch to dark theme"
-    );
-    label.textContent = isDark ? "Light Mode" : "Dark Mode";
-  };
-
-  applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
-
-  toggleBtn.addEventListener("click", () => {
-    const nextTheme = root.classList.contains("dark") ? "light" : "dark";
-    localStorage.setItem("portfolio-theme", nextTheme);
-    applyTheme(nextTheme);
-  });
-}
-
-/* 3. Responsive Mobile Navigation Menu */
-function initMobileNavigation() {
-  const toggleBtn = document.getElementById("mobile-menu-toggle");
-  const drawer = document.getElementById("mobile-drawer");
-  if (!toggleBtn || !drawer) return;
-
-  const setOpen = (isOpen) => {
-    toggleBtn.setAttribute("aria-expanded", String(isOpen));
-    toggleBtn.setAttribute(
-      "aria-label",
-      isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-    drawer.hidden = !isOpen;
-  };
-
-  toggleBtn.addEventListener("click", () => {
-    const currentlyOpen = toggleBtn.getAttribute("aria-expanded") === "true";
-    setOpen(!currentlyOpen);
-  });
-
-  drawer.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setOpen(false));
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !drawer.hidden) {
-      setOpen(false);
-      toggleBtn.focus();
-    }
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth >= 768 && !drawer.hidden) {
-      setOpen(false);
-    }
-  });
-}
-
-/* 4. Smooth Scrolling & Active Section Indicator */
-function initSmoothScrollAndActiveNav() {
-  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-  const sections = ["about", "skills", "projects", "showcase", "contact"]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    if (anchor.hasAttribute("data-open-project")) return;
-    anchor.addEventListener("click", (event) => {
-      const targetId = anchor.getAttribute("href");
-      if (!targetId || targetId === "#") return;
-      const targetEl = document.querySelector(targetId);
-      if (targetEl) {
-        event.preventDefault();
-        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("show")) {
+        setMenu(false);
+        toggle.focus();
       }
+    });
+  }
+
+  /* ---- Smooth scrolling for in-page links (offset by sticky header) ---- */
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      if (!href || href === "#" || href.startsWith("#preview-")) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const offset = header ? header.offsetHeight : 0;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: prefersReduced ? "auto" : "smooth" });
+      history.pushState(null, "", href);
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      setMenu(false);
     });
   });
 
-  if ("IntersectionObserver" in window && sections.length > 0) {
+  /* ---- Highlight the nav link of the section in view ---- */
+  if ("IntersectionObserver" in window) {
+    const links = document.querySelectorAll(".navbar-nav .nav-link");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const activeId = entry.target.getAttribute("id");
-            navLinks.forEach((link) => {
-              const matches = link.getAttribute("href") === `#${activeId}`;
-              link.classList.toggle("is-active", matches);
+            links.forEach((a) => {
+              a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`);
             });
           }
         });
       },
-      { rootMargin: "-35% 0px -55% 0px" }
+      { rootMargin: "-40% 0px -55% 0px" }
     );
-
-    sections.forEach((section) => observer.observe(section));
+    document.querySelectorAll("main section[id]").forEach((s) => observer.observe(s));
   }
-}
 
-/* 5. Interactive Project Category Filter */
-function initProjectFilters() {
-  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
-  const cards = Array.from(document.querySelectorAll(".project-card"));
-  const statusEl = document.getElementById("filter-status");
-  if (filterButtons.length === 0 || cards.length === 0) return;
-
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const selected = button.dataset.filter || "all";
-
-      filterButtons.forEach((btn) => {
-        const active = btn === button;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-pressed", String(active));
-      });
-
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const categories = (card.dataset.categories || "").split(" ");
-        const shouldShow = selected === "all" || categories.includes(selected);
-        card.hidden = !shouldShow;
-        if (shouldShow) visibleCount += 1;
-      });
-
-      if (statusEl) {
-        statusEl.textContent = `Showing ${visibleCount} of ${cards.length} projects`;
+  /* ---- Light / dark theme toggle (Bootstrap data-bs-theme) ---- */
+  const themeBtn = document.querySelector(".theme-toggle");
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-bs-theme", theme);
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(theme === "dark"));
+      themeBtn.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    }
+  }
+  let saved = null;
+  try {
+    saved = localStorage.getItem("theme");
+  } catch {
+    /* storage unavailable */
+  }
+  const initialTheme =
+    saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  applyTheme(initialTheme);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next =
+        document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        /* ignore */
       }
+      renderProjectsAndStats();
     });
+  }
+
+  /* ---- Project category filter ---- */
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter || "all";
+      filterButtons.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      renderProjectsAndStats();
+    });
+  });
+
+  /* ---- Footer year ---- */
+  const year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  initProjectModal();
+  initGithubSyncControls();
+  renderProjectsAndStats();
+  syncGithubRepositories(DEFAULT_GITHUB_HANDLE, { initialLoad: true });
+});
+
+/* ==========================================================================
+   GitHub API Sync (@Piankeito)
+   ========================================================================== */
+
+function initGithubSyncControls() {
+  const input = document.getElementById("github-username-input");
+  const scopeSelect = document.getElementById("github-scope-select");
+  const syncBtn = document.getElementById("github-sync-btn");
+  const resetBtn = document.getElementById("github-reset-btn");
+  if (!input || !syncBtn || !resetBtn) return;
+
+  const triggerSync = () => {
+    const handle = input.value.trim() || DEFAULT_GITHUB_HANDLE;
+    syncGithubRepositories(handle, { initialLoad: false });
+  };
+
+  syncBtn.addEventListener("click", triggerSync);
+  if (scopeSelect) {
+    scopeSelect.addEventListener("change", triggerSync);
+  }
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      triggerSync();
+    }
+  });
+
+  resetBtn.addEventListener("click", () => {
+    activeSourceMode = "portfolio";
+    activeProjects = [...FEATURED_PROJECTS];
+    activeFilter = "all";
+    resetFilterButtons();
+    resetBtn.hidden = true;
+    input.value = DEFAULT_GITHUB_HANDLE;
+
+    const statusEl = document.getElementById("github-sync-status");
+    if (statusEl) {
+      statusEl.classList.remove("text-danger");
+      statusEl.textContent =
+        "Showing starred 2024–2026 projects from @Piankeito. Click Sync GitHub anytime to refresh live data.";
+    }
+    renderProjectsAndStats();
   });
 }
 
-/* 6. Interactive Project Lightbox & Live Demo Modal */
+async function syncGithubRepositories(username, { initialLoad }) {
+  const statusEl = document.getElementById("github-sync-status");
+  const resetBtn = document.getElementById("github-reset-btn");
+  const statGithubRepos = document.getElementById("stat-github-repos");
+  const scopeSelect = document.getElementById("github-scope-select");
+  const scope = scopeSelect ? scopeSelect.value : "starred";
+
+  if (statusEl) {
+    statusEl.classList.remove("text-danger");
+    statusEl.textContent =
+      scope === "starred"
+        ? `Checking starred repositories for @${username}…`
+        : `Checking public repositories for @${username}…`;
+  }
+
+  try {
+    const headers = { Accept: "application/vnd.github+json" };
+    const [userRes, starredRes, reposRes] = await Promise.all([
+      fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, { headers }),
+      fetch(
+        `https://api.github.com/users/${encodeURIComponent(username)}/starred?per_page=100`,
+        { headers }
+      ),
+      fetch(
+        `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=100`,
+        { headers }
+      ),
+    ]);
+
+    if (!userRes.ok) {
+      throw new Error(
+        userRes.status === 404
+          ? `GitHub user "@${username}" was not found.`
+          : `GitHub API returned status ${userRes.status}.`
+      );
+    }
+
+    const userData = await userRes.json();
+    currentGithubHandle = userData.login || username;
+
+    const starredList = starredRes.ok ? await starredRes.json() : [];
+    const ownedList = reposRes.ok ? await reposRes.json() : [];
+
+    // Combine starred repos + any owned repo that has stars, prioritizing repos created by this user
+    const starredById = new Map();
+    if (Array.isArray(ownedList)) {
+      ownedList
+        .filter((repo) => (repo.stargazers_count || 0) > 0)
+        .forEach((repo) => starredById.set(repo.id, { ...repo, isOwnedStarred: true }));
+    }
+    if (Array.isArray(starredList)) {
+      starredList.forEach((repo) => {
+        const isOwned = repo.owner?.login?.toLowerCase() === currentGithubHandle.toLowerCase();
+        if (!starredById.has(repo.id)) {
+          starredById.set(repo.id, { ...repo, isOwnedStarred: isOwned });
+        }
+      });
+    }
+
+    const mergedStarred = Array.from(starredById.values()).sort(
+      (a, b) => Number(b.isOwnedStarred) - Number(a.isOwnedStarred)
+    );
+
+    const statGithubReposLabel = document.getElementById("stat-github-repos-label");
+    if (statGithubReposLabel) {
+      statGithubReposLabel.textContent =
+        scope === "starred" ? "Starred GitHub repos" : "Public GitHub repos";
+    }
+    if (statGithubRepos) {
+      statGithubRepos.textContent =
+        scope === "starred"
+          ? `${mergedStarred.length} ★`
+          : String(userData.public_repos ?? 0);
+    }
+
+    const selectedRepos =
+      scope === "starred"
+        ? mergedStarred.slice(0, 8)
+        : Array.isArray(ownedList)
+        ? ownedList.slice(0, 8)
+        : [];
+
+    if (selectedRepos.length === 0) {
+      activeSourceMode = "portfolio";
+      activeProjects = [...FEATURED_PROJECTS];
+      if (resetBtn) resetBtn.hidden = true;
+      if (statusEl) {
+        statusEl.textContent =
+          scope === "starred"
+            ? `Connected to @${currentGithubHandle} — 0 public repositories and 0 public starred repositories found (private repos are not visible without login). Showing featured CIT 240 projects below; star a public repo on @${currentGithubHandle} and click Sync GitHub to display it here.`
+            : `Connected to @${currentGithubHandle} (${userData.public_repos ?? 0} public repositories on GitHub). Showing featured CIT 240 projects below.`;
+      }
+      renderProjectsAndStats();
+      return;
+    }
+
+    const enrichedProjects = await Promise.all(
+      selectedRepos.map(async (repo, index) => {
+        const langStats = {};
+        try {
+          const langRes = await fetch(repo.languages_url, { headers });
+          if (langRes.ok) {
+            const bytesByLang = await langRes.json();
+            Object.entries(bytesByLang).forEach(([lang, bytes]) => {
+              langStats[lang] = Math.max(10, Math.round(Number(bytes) / 35));
+            });
+          }
+        } catch {
+          /* fallback below */
+        }
+
+        if (Object.keys(langStats).length === 0 && repo.language) {
+          langStats[repo.language] = Math.max(80, Math.round((repo.size || 20) * 18));
+        }
+
+        const fallbackAssets = [
+          "./assets/project1.svg",
+          "./assets/project2.svg",
+          "./assets/project3.svg",
+          "./assets/project4.svg",
+        ];
+
+        const starLabel = repo.stargazers_count ? ` (${repo.stargazers_count} ★)` : "";
+        const yearPrefix = repo.created_at ? repo.created_at.slice(0, 4) : "";
+        const fallbackSummary =
+          KNOWN_REPO_SUMMARIES[repo.name] ||
+          `GitHub repository${yearPrefix ? ` (${yearPrefix})` : ""} by @${
+            repo.owner?.login || currentGithubHandle
+          } (${repo.stargazers_count || 0} stars · ${repo.forks_count || 0} forks).`;
+
+        return {
+          id: `gh-${repo.id}`,
+          title: `${repo.name}${starLabel}`,
+          category: classifyGithubRepo(repo, Object.keys(langStats)),
+          image: fallbackAssets[index % fallbackAssets.length],
+          imageAlt: `Preview of GitHub repository ${repo.name}`,
+          description: repo.description || fallbackSummary,
+          githubUrl: repo.html_url,
+          liveUrl: repo.homepage || "",
+          languages: langStats,
+        };
+      })
+    );
+
+    activeSourceMode = "github";
+    activeProjects = enrichedProjects;
+    activeFilter = "all";
+    resetFilterButtons();
+    if (resetBtn) resetBtn.hidden = false;
+
+    if (statusEl) {
+      const noun = enrichedProjects.length === 1 ? "repository" : "repositories";
+      statusEl.textContent =
+        scope === "starred"
+          ? `Synced ${enrichedProjects.length} starred ${noun} from GitHub @${currentGithubHandle}. Analytics and skill badges reflect live repository data.`
+          : `Synced ${enrichedProjects.length} public ${noun} from GitHub @${currentGithubHandle}. Analytics and skill badges reflect live repository data.`;
+    }
+    renderProjectsAndStats();
+  } catch (error) {
+    if (statGithubRepos && statGithubRepos.textContent === "—") {
+      statGithubRepos.textContent = "0";
+    }
+    if (statusEl) {
+      statusEl.classList.add("text-danger");
+      statusEl.textContent = initialLoad
+        ? "Could not reach GitHub API right now. Showing starred @Piankeito portfolio projects."
+        : error instanceof Error
+        ? error.message
+        : "GitHub sync failed.";
+    }
+  }
+}
+
+function classifyGithubRepo(repo, languages) {
+  const cats = [];
+  const langsLower = languages.map((l) => l.toLowerCase());
+  const createdYear = (repo.created_at || "").slice(0, 4);
+
+  if (langsLower.some((l) => ["html", "css"].includes(l))) {
+    cats.push("html-css");
+  }
+  if (langsLower.some((l) => ["javascript", "typescript"].includes(l))) {
+    cats.push("javascript");
+  }
+  if (createdYear === "2024") {
+    cats.push("archive-2024");
+  }
+  if (cats.length === 0) cats.push("html-css");
+  return cats;
+}
+
+function resetFilterButtons() {
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    const isAll = btn.getAttribute("data-filter") === "all";
+    btn.classList.toggle("active", isAll);
+    btn.setAttribute("aria-pressed", String(isAll));
+  });
+}
+
+/* ==========================================================================
+   Project Cards, Dynamic Skill Badges & D3 Pie Chart Analytics
+   ========================================================================== */
+
+function getFilteredProjects() {
+  if (activeFilter === "all") return activeProjects;
+  return activeProjects.filter((project) => project.category.includes(activeFilter));
+}
+
+function renderProjectsAndStats() {
+  const visibleProjects = getFilteredProjects();
+  pinnedLanguage = null;
+
+  const stats = computeLanguageStatistics(visibleProjects);
+  const languageColorMap = new Map(stats.breakdown.map((item) => [item.language, item.color]));
+
+  renderProjectCards(visibleProjects, languageColorMap);
+  renderStatisticsSummary(stats, visibleProjects.length);
+  renderD3PieChart(stats);
+  renderLanguageTable(stats);
+}
+
+function getSkillDomain(language) {
+  return SKILL_DOMAIN_MAP[language] || "Core Language";
+}
+
+function renderProjectCards(projects, languageColorMap) {
+  const grid = document.getElementById("projects-grid");
+  const emptyMsg = document.querySelector(".filter-empty");
+  if (!grid) return;
+
+  grid.innerHTML = "";
+  if (emptyMsg) {
+    emptyMsg.hidden = projects.length !== 0;
+  }
+
+  projects.forEach((project) => {
+    const rowItem = document.createElement("div");
+    rowItem.className = "project-row-item";
+
+    const article = document.createElement("article");
+    article.className = "card project-card project-card-horizontal";
+    article.dataset.category = project.category.join(" ");
+
+    const languageEntries = Object.entries(project.languages || {})
+      .map(([lang, loc]) => [lang, Number(loc) || 0])
+      .filter(([, loc]) => loc > 0)
+      .sort((a, b) => b[1] - a[1]);
+
+    const projectLoc = languageEntries.reduce((sum, [, val]) => sum + val, 0);
+
+    const imgBtn = document.createElement("button");
+    imgBtn.type = "button";
+    imgBtn.className = "project-img-btn";
+    imgBtn.setAttribute("aria-label", `Preview ${project.title}`);
+    imgBtn.addEventListener("click", () => openProjectModal(project, imgBtn));
+
+    const img = document.createElement("img");
+    img.src = project.image;
+    img.alt = project.imageAlt;
+    img.loading = "lazy";
+    img.width = 640;
+    img.height = 400;
+    imgBtn.appendChild(img);
+
+    const contentWrap = document.createElement("div");
+    contentWrap.className = "d-flex flex-column";
+
+    const cardBody = document.createElement("div");
+    cardBody.className = "card-body d-flex flex-column";
+
+    const title = document.createElement("h3");
+    title.className = "card-title";
+    title.textContent = project.title;
+
+    const desc = document.createElement("p");
+    desc.className = "card-text";
+    desc.textContent = project.description;
+
+    const tagList = document.createElement("ul");
+    tagList.className = "list-unstyled d-flex flex-wrap gap-2 mt-auto mb-0";
+    languageEntries.forEach(([lang]) => {
+      const li = document.createElement("li");
+      li.className = "badge tag";
+      li.textContent = lang;
+      tagList.appendChild(li);
+    });
+
+    cardBody.appendChild(title);
+    cardBody.appendChild(desc);
+    cardBody.appendChild(tagList);
+
+    const footer = document.createElement("div");
+    footer.className = "card-footer d-flex flex-wrap gap-2";
+
+    const sourceLink = document.createElement("a");
+    sourceLink.className = "btn btn-sm btn-outline-primary";
+    sourceLink.href = project.githubUrl;
+    sourceLink.target = "_blank";
+    sourceLink.rel = "noopener noreferrer";
+    sourceLink.textContent = "Source code";
+
+    const demoLink = document.createElement("a");
+    demoLink.className = "btn btn-sm btn-primary";
+    if (project.liveUrl) {
+      demoLink.href = project.liveUrl;
+      demoLink.target = "_blank";
+      demoLink.rel = "noopener noreferrer";
+      demoLink.textContent = "Live demo";
+    } else {
+      demoLink.href = `#preview-${project.id}`;
+      demoLink.textContent = "Live demo";
+      demoLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        openProjectModal(project, demoLink);
+      });
+    }
+
+    footer.appendChild(sourceLink);
+    footer.appendChild(demoLink);
+
+    contentWrap.appendChild(cardBody);
+    contentWrap.appendChild(footer);
+
+    article.appendChild(imgBtn);
+    article.appendChild(contentWrap);
+
+    // Adjacent dynamically generated skill badges based on primary detected languages
+    const aside = document.createElement("aside");
+    aside.className = "project-skills-aside";
+    aside.setAttribute("aria-label", `Detected skills for ${project.title}`);
+
+    const asideHeader = document.createElement("div");
+    asideHeader.className = "d-flex justify-content-between align-items-baseline pb-2 border-bottom";
+
+    const asideTitle = document.createElement("h4");
+    asideTitle.className = "h6 mb-0 fw-bold";
+    asideTitle.textContent = "Detected skills";
+
+    const asideCount = document.createElement("span");
+    asideCount.className = "small font-monospace text-body-secondary";
+    asideCount.textContent = `${languageEntries.length} ${
+      languageEntries.length === 1 ? "lang" : "langs"
+    }`;
+
+    asideHeader.appendChild(asideTitle);
+    asideHeader.appendChild(asideCount);
+
+    const badgeList = document.createElement("div");
+    badgeList.className = "repo-skill-list";
+
+    if (languageEntries.length === 0) {
+      const none = document.createElement("p");
+      none.className = "small text-body-secondary mb-0";
+      none.textContent = "No primary language bytes detected.";
+      badgeList.appendChild(none);
+    } else {
+      languageEntries.slice(0, 4).forEach(([lang, loc]) => {
+        const share = projectLoc > 0 ? (loc / projectLoc) * 100 : 0;
+        const swatchColor = languageColorMap.get(lang) || LANGUAGE_PALETTE[0];
+
+        const badgeBtn = document.createElement("button");
+        badgeBtn.type = "button";
+        badgeBtn.className = "repo-skill-badge";
+        badgeBtn.dataset.language = lang;
+        badgeBtn.setAttribute("aria-pressed", "false");
+        badgeBtn.setAttribute(
+          "aria-label",
+          `${lang} (${getSkillDomain(lang)}), ${share.toFixed(1)}% of ${project.title}. Click to highlight in chart.`
+        );
+
+        const left = document.createElement("span");
+        left.className = "d-inline-flex align-items-center gap-2";
+
+        const swatch = document.createElement("span");
+        swatch.className = "lang-swatch";
+        swatch.style.backgroundColor = swatchColor;
+        swatch.setAttribute("aria-hidden", "true");
+
+        const textWrap = document.createElement("span");
+        textWrap.className = "d-flex flex-column";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "repo-skill-name";
+        nameEl.textContent = lang;
+
+        const domainEl = document.createElement("span");
+        domainEl.className = "repo-skill-domain";
+        domainEl.textContent = getSkillDomain(lang);
+
+        textWrap.appendChild(nameEl);
+        textWrap.appendChild(domainEl);
+        left.appendChild(swatch);
+        left.appendChild(textWrap);
+
+        const shareEl = document.createElement("span");
+        shareEl.className = "repo-skill-share";
+        shareEl.textContent = `${share.toFixed(1)}%`;
+
+        badgeBtn.appendChild(left);
+        badgeBtn.appendChild(shareEl);
+
+        badgeBtn.addEventListener("mouseenter", () => {
+          if (!pinnedLanguage) sliceHighlightHandler?.(lang);
+        });
+        badgeBtn.addEventListener("mouseleave", () => {
+          if (!pinnedLanguage) sliceHighlightHandler?.(null);
+        });
+        badgeBtn.addEventListener("click", () => {
+          pinnedLanguage = pinnedLanguage === lang ? null : lang;
+          sliceHighlightHandler?.(pinnedLanguage);
+        });
+
+        badgeList.appendChild(badgeBtn);
+      });
+    }
+
+    const noteEl = document.createElement("p");
+    noteEl.className = "small text-body-secondary mt-auto mb-0";
+    noteEl.textContent =
+      languageEntries.length > 0
+        ? `Primary: ${languageEntries[0][0]} · ${projectLoc.toLocaleString()} LOC`
+        : "Repository metadata";
+
+    aside.appendChild(asideHeader);
+    aside.appendChild(badgeList);
+    aside.appendChild(noteEl);
+
+    rowItem.appendChild(article);
+    rowItem.appendChild(aside);
+    grid.appendChild(rowItem);
+  });
+}
+
+function computeLanguageStatistics(projects) {
+  const totalsByLang = new Map();
+
+  projects.forEach((project) => {
+    Object.entries(project.languages || {}).forEach(([language, loc]) => {
+      const val = Number(loc) || 0;
+      if (val > 0) {
+        totalsByLang.set(language, (totalsByLang.get(language) || 0) + val);
+      }
+    });
+  });
+
+  const totalLoc = Array.from(totalsByLang.values()).reduce((sum, val) => sum + val, 0);
+
+  const breakdown = Array.from(totalsByLang.entries())
+    .map(([language, lines]) => ({
+      language,
+      lines,
+      percentage: totalLoc > 0 ? (lines / totalLoc) * 100 : 0,
+    }))
+    .sort((a, b) => b.lines - a.lines)
+    .map((item, idx) => ({
+      ...item,
+      color: LANGUAGE_PALETTE[idx % LANGUAGE_PALETTE.length],
+    }));
+
+  return { totalLoc, breakdown };
+}
+
+function renderStatisticsSummary(stats, projectCount) {
+  const totalLocEl = document.getElementById("stat-total-loc");
+  const projectCountEl = document.getElementById("stat-project-count");
+  const topLangEl = document.getElementById("stat-top-language");
+  const subtitleEl = document.getElementById("analytics-subtitle");
+  const unitEl = document.getElementById("analytics-unit");
+
+  if (totalLocEl) totalLocEl.textContent = stats.totalLoc.toLocaleString();
+  if (projectCountEl) projectCountEl.textContent = String(projectCount);
+
+  const top = stats.breakdown[0];
+  if (topLangEl) {
+    topLangEl.textContent = top ? `${top.language} (${top.percentage.toFixed(1)}%)` : "—";
+  }
+
+  if (subtitleEl) {
+    const sourceText =
+      activeSourceMode === "github"
+        ? `GitHub @${currentGithubHandle} repositories`
+        : "visible project metadata";
+    subtitleEl.textContent = `Calculated dynamically across ${projectCount} ${
+      projectCount === 1 ? "project" : "projects"
+    } from ${sourceText}.`;
+  }
+
+  if (unitEl) {
+    unitEl.textContent =
+      activeSourceMode === "github"
+        ? "Unit: Estimated LOC (from GitHub bytes)"
+        : "Unit: Lines of Code (LOC)";
+  }
+}
+
+function renderD3PieChart(stats) {
+  const container = document.getElementById("language-pie-chart");
+  const readoutEl = document.getElementById("chart-hover-readout");
+  if (!container) return;
+
+  d3.select(container).selectAll("*").remove();
+
+  if (stats.breakdown.length === 0 || stats.totalLoc === 0) {
+    const emptyMsg = document.createElement("p");
+    emptyMsg.className = "small text-body-secondary";
+    emptyMsg.textContent = "No language metadata available for this filter.";
+    container.appendChild(emptyMsg);
+    return;
+  }
+
+  const size = 260;
+  const radius = size / 2 - 14;
+  const innerRadius = radius * 0.56;
+
+  const svg = d3
+    .select(container)
+    .append("svg")
+    .attr("viewBox", `0 0 ${size} ${size}`)
+    .append("g")
+    .attr("transform", `translate(${size / 2}, ${size / 2})`);
+
+  const pie = d3
+    .pie()
+    .value((d) => d.lines)
+    .sort(null);
+
+  const arcDefault = d3.arc().innerRadius(innerRadius).outerRadius(radius);
+  const arcExpanded = d3.arc().innerRadius(innerRadius).outerRadius(radius + 8);
+  const arcsData = pie(stats.breakdown);
+
+  const centerValue = svg
+    .append("text")
+    .attr("class", "pie-center-value")
+    .attr("text-anchor", "middle")
+    .attr("dy", "-0.1em")
+    .text(stats.totalLoc.toLocaleString());
+
+  const centerLabel = svg
+    .append("text")
+    .attr("class", "pie-center-label")
+    .attr("text-anchor", "middle")
+    .attr("dy", "1.4em")
+    .text("Total LOC");
+
+  const slices = svg
+    .selectAll("path.pie-slice")
+    .data(arcsData)
+    .enter()
+    .append("path")
+    .attr("class", "pie-slice")
+    .attr("d", arcDefault)
+    .attr("fill", (d) => d.data.color)
+    .attr("stroke", "var(--surface)")
+    .attr("stroke-width", 2.5)
+    .attr("tabindex", 0)
+    .attr(
+      "aria-label",
+      (d) =>
+        `${d.data.language}: ${d.data.lines.toLocaleString()} lines of code (${d.data.percentage.toFixed(1)}%)`
+    );
+
+  const setActiveLanguage = (languageName) => {
+    const match = stats.breakdown.find((item) => item.language === languageName);
+
+    slices
+      .attr("d", (d) => (d.data.language === languageName ? arcExpanded(d) : arcDefault(d)))
+      .style("opacity", (d) => (!languageName || d.data.language === languageName ? 1 : 0.45));
+
+    document.querySelectorAll("#language-table-body tr").forEach((row) => {
+      row.classList.toggle("is-highlighted", row.dataset.language === languageName);
+    });
+
+    document.querySelectorAll(".repo-skill-badge").forEach((badge) => {
+      const isMatch = badge.dataset.language === languageName;
+      badge.classList.toggle("is-highlighted", isMatch);
+      badge.setAttribute("aria-pressed", String(Boolean(pinnedLanguage && isMatch)));
+    });
+
+    if (match) {
+      centerValue.text(match.lines.toLocaleString());
+      centerLabel.text(`${match.language} · ${match.percentage.toFixed(1)}%`);
+      if (readoutEl) {
+        readoutEl.textContent = `${match.language}: ${match.lines.toLocaleString()} LOC (${match.percentage.toFixed(1)}%)`;
+      }
+    } else {
+      centerValue.text(stats.totalLoc.toLocaleString());
+      centerLabel.text("Total LOC");
+      if (readoutEl) {
+        readoutEl.textContent =
+          "Hover or click a slice, table row, or skill badge to inspect exact LOC.";
+      }
+    }
+  };
+
+  sliceHighlightHandler = setActiveLanguage;
+
+  slices
+    .on("mouseenter focus", (_event, d) => {
+      if (!pinnedLanguage) setActiveLanguage(d.data.language);
+    })
+    .on("mouseleave blur", () => {
+      if (!pinnedLanguage) setActiveLanguage(null);
+    })
+    .on("click", (_event, d) => {
+      pinnedLanguage = pinnedLanguage === d.data.language ? null : d.data.language;
+      setActiveLanguage(pinnedLanguage);
+    });
+}
+
+function renderLanguageTable(stats) {
+  const tbody = document.getElementById("language-table-body");
+  if (!tbody) return;
+
+  tbody.innerHTML = "";
+
+  if (stats.breakdown.length === 0) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 3;
+    td.textContent = "No language statistics available.";
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  stats.breakdown.forEach((item) => {
+    const tr = document.createElement("tr");
+    tr.dataset.language = item.language;
+    tr.tabIndex = 0;
+
+    const langTd = document.createElement("td");
+    const wrap = document.createElement("span");
+    wrap.className = "d-inline-flex align-items-center gap-2 fw-semibold";
+
+    const swatch = document.createElement("span");
+    swatch.className = "lang-swatch";
+    swatch.style.backgroundColor = item.color;
+    swatch.setAttribute("aria-hidden", "true");
+
+    const name = document.createElement("span");
+    name.textContent = item.language;
+
+    wrap.appendChild(swatch);
+    wrap.appendChild(name);
+    langTd.appendChild(wrap);
+
+    const linesTd = document.createElement("td");
+    linesTd.className = "text-end num-col";
+    linesTd.textContent = item.lines.toLocaleString();
+
+    const shareTd = document.createElement("td");
+    shareTd.className = "text-end num-col";
+    shareTd.textContent = `${item.percentage.toFixed(1)}%`;
+
+    tr.appendChild(langTd);
+    tr.appendChild(linesTd);
+    tr.appendChild(shareTd);
+
+    tr.addEventListener("mouseenter", () => {
+      if (!pinnedLanguage) sliceHighlightHandler?.(item.language);
+    });
+    tr.addEventListener("focus", () => {
+      if (!pinnedLanguage) sliceHighlightHandler?.(item.language);
+    });
+    tr.addEventListener("mouseleave", () => {
+      if (!pinnedLanguage) sliceHighlightHandler?.(null);
+    });
+    tr.addEventListener("blur", () => {
+      if (!pinnedLanguage) sliceHighlightHandler?.(null);
+    });
+    tr.addEventListener("click", () => {
+      pinnedLanguage = pinnedLanguage === item.language ? null : item.language;
+      sliceHighlightHandler?.(pinnedLanguage);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+let openProjectModal = () => {};
+
 function initProjectModal() {
   const modal = document.getElementById("project-modal");
   const closeBtn = document.getElementById("modal-close");
@@ -227,139 +984,33 @@ function initProjectModal() {
   const titleEl = document.getElementById("modal-title");
   const imageEl = document.getElementById("modal-image");
   const descEl = document.getElementById("modal-description");
-  const stackEl = document.getElementById("modal-stack");
+  const demoBox = document.getElementById("modal-demo-box");
   const githubEl = document.getElementById("modal-github-link");
-  const demoBox = document.getElementById("interactive-demo-box");
-
-  if (!modal || !closeBtn || !dismissBtn || !demoBox) return;
+  if (!modal || !closeBtn || !dismissBtn) return;
 
   let lastTrigger = null;
 
-  const renderInteractiveDemo = (demoType) => {
-    demoBox.innerHTML = "";
-
-    if (demoType === "commit-linter") {
-      demoBox.innerHTML = `
-        <span class="demo-box-label">Interactive Demo: Test a Conventional Commit Message</span>
-        <div class="demo-controls">
-          <input type="text" class="demo-input" id="demo-commit-input" value="feat(nav): add responsive mobile drawer" aria-label="Commit message to lint" />
-          <button type="button" class="btn btn--primary" id="demo-commit-run">Lint Commit</button>
-        </div>
-        <div class="demo-output" id="demo-commit-output">PASS · Valid type "feat" with scope "(nav)"</div>
-      `;
-      const input = document.getElementById("demo-commit-input");
-      const runBtn = document.getElementById("demo-commit-run");
-      const output = document.getElementById("demo-commit-output");
-      const checkCommit = () => {
-        const value = (input.value || "").trim();
-        const pattern = /^(feat|fix|docs|style|refactor|test|chore)(\([a-z0-9-]+\))?:\s.{4,}$/;
-        if (pattern.test(value)) {
-          output.textContent = `PASS · Conventional commit verified: "${value}"`;
-        } else {
-          output.textContent =
-            'WARN · Expected format "type(scope): short summary" (e.g., feat(ui): add dark mode)';
-        }
-      };
-      runBtn.addEventListener("click", checkCommit);
-      input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          checkCommit();
-        }
-      });
-      return;
-    }
-
-    if (demoType === "schema-inspector") {
-      demoBox.innerHTML = `
-        <span class="demo-box-label">Interactive Demo: Inspect Relational Table DDL</span>
-        <div class="demo-controls">
-          <button type="button" class="btn btn--secondary" data-table="contributors">contributors</button>
-          <button type="button" class="btn btn--secondary" data-table="repositories">repositories</button>
-          <button type="button" class="btn btn--secondary" data-table="pull_requests">pull_requests</button>
-        </div>
-        <div class="demo-output" id="demo-schema-output">CREATE TABLE repositories (\n  repo_id INT PRIMARY KEY,\n  owner_id INT REFERENCES contributors(id),\n  license ENUM('MIT','GPL')\n);</div>
-      `;
-      const schemas = {
-        contributors:
-          "CREATE TABLE contributors (\n  id INT PRIMARY KEY,\n  github_handle VARCHAR(64) NOT NULL,\n  email VARCHAR(120) UNIQUE\n);",
-        repositories:
-          "CREATE TABLE repositories (\n  repo_id INT PRIMARY KEY,\n  owner_id INT REFERENCES contributors(id),\n  license ENUM('MIT','GPL')\n);",
-        pull_requests:
-          "CREATE TABLE pull_requests (\n  pr_id INT PRIMARY KEY,\n  author_id INT REFERENCES contributors(id),\n  branch_name VARCHAR(80)\n);",
-      };
-      const out = document.getElementById("demo-schema-output");
-      demoBox.querySelectorAll("[data-table]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const table = btn.getAttribute("data-table");
-          out.textContent = schemas[table] || "";
-        });
-      });
-      return;
-    }
-
-    if (demoType === "transit-board") {
-      demoBox.innerHTML = `
-        <span class="demo-box-label">Interactive Demo: Filter WVSU Campus Routes</span>
-        <div class="demo-controls">
-          <button type="button" class="btn btn--secondary" data-route="all">All Routes</button>
-          <button type="button" class="btn btn--secondary" data-route="lapaz">La Paz Loop</button>
-          <button type="button" class="btn btn--secondary" data-route="jaro">Jaro Liko</button>
-        </div>
-        <div class="demo-output" id="demo-transit-output">R-04 La Paz — City Proper (Every 8 min · PHP 13.00)\nR-10 Jaro Liko — WVSU Gate 1 (Every 10 min · PHP 13.00)</div>
-      `;
-      const out = document.getElementById("demo-transit-output");
-      const routes = {
-        all: "R-04 La Paz — City Proper (Every 8 min · PHP 13.00)\nR-10 Jaro Liko — WVSU Gate 1 (Every 10 min · PHP 13.00)",
-        lapaz: "R-04 La Paz — City Proper · Next departure from WVSU Gate 1: 07:15 AM · Fare: PHP 13.00",
-        jaro: "R-10 Jaro Liko — WVSU Gate 1 · Next departure from Jaro Plaza: 07:22 AM · Fare: PHP 13.00",
-      };
-      demoBox.querySelectorAll("[data-route]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          out.textContent = routes[btn.getAttribute("data-route")] || "";
-        });
-      });
-      return;
-    }
-
-    demoBox.innerHTML = `
-      <span class="demo-box-label">Interactive Demo: Compile Markdown Heading to Semantic HTML5</span>
-      <div class="demo-controls">
-        <input type="text" class="demo-input" id="demo-md-input" value="## CIT 240 Deployment Guide" aria-label="Markdown heading input" />
-        <button type="button" class="btn btn--primary" id="demo-md-run">Compile HTML</button>
-      </div>
-      <div class="demo-output" id="demo-md-output">&lt;h2 id="cit-240-deployment-guide"&gt;CIT 240 Deployment Guide&lt;/h2&gt;</div>
-    `;
-    const mdInput = document.getElementById("demo-md-input");
-    const mdRun = document.getElementById("demo-md-run");
-    const mdOut = document.getElementById("demo-md-output");
-    const compileMd = () => {
-      const raw = (mdInput.value || "").trim();
-      const text = raw.replace(/^#+\s*/, "") || "Untitled Section";
-      const level = Math.min(Math.max((raw.match(/^#+/) || ["##"])[0].length, 1), 3);
-      const slug = text
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-      mdOut.textContent = `<h${level} id="${slug}">${text}</h${level}>`;
-    };
-    mdRun.addEventListener("click", compileMd);
-  };
-
-  const openModal = (projectId, trigger) => {
-    const project = PROJECT_DETAILS[projectId];
-    if (!project) return;
+  openProjectModal = (project, trigger) => {
     lastTrigger = trigger || null;
-
-    kickerEl.textContent = project.kicker;
+    kickerEl.textContent = project.category.join(" · ").toUpperCase();
     titleEl.textContent = project.title;
     imageEl.src = project.image;
     imageEl.alt = project.imageAlt;
     descEl.textContent = project.description;
-    stackEl.textContent = project.stack;
-    githubEl.href = project.githubUrl;
 
-    renderInteractiveDemo(project.demoType);
+    const entries = Object.entries(project.languages || {}).sort((a, b) => b[1] - a[1]);
+    const total = entries.reduce((sum, [, val]) => sum + val, 0);
+    demoBox.textContent =
+      entries.length > 0
+        ? entries
+            .map(([lang, loc]) => {
+              const pct = total > 0 ? ((loc / total) * 100).toFixed(1) : "0.0";
+              return `${lang.padEnd(14, " ")} ${String(loc).padStart(5, " ")} LOC (${pct}%)`;
+            })
+            .join("\n")
+        : "Repository metadata loaded.";
+
+    githubEl.href = project.githubUrl;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     closeBtn.focus();
@@ -368,99 +1019,15 @@ function initProjectModal() {
   const closeModal = () => {
     modal.hidden = true;
     document.body.style.overflow = "";
-    if (lastTrigger && typeof lastTrigger.focus === "function") {
-      lastTrigger.focus();
-    }
+    lastTrigger?.focus?.();
   };
-
-  document.querySelectorAll("[data-open-project]").forEach((trigger) => {
-    trigger.addEventListener("click", (event) => {
-      event.preventDefault();
-      const projectId = trigger.getAttribute("data-open-project");
-      openModal(projectId, trigger);
-    });
-  });
 
   closeBtn.addEventListener("click", closeModal);
   dismissBtn.addEventListener("click", closeModal);
-
   modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      closeModal();
-    }
+    if (event.target === modal) closeModal();
   });
-
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden) {
-      closeModal();
-    }
-  });
-}
-
-/* 7. One-Click Email Copy */
-function initEmailCopy() {
-  const copyBtn = document.getElementById("copy-email-btn");
-  if (!copyBtn) return;
-
-  copyBtn.addEventListener("click", async () => {
-    const email = copyBtn.getAttribute("data-email") || "";
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(email);
-      }
-      copyBtn.textContent = "Email Copied";
-      window.setTimeout(() => {
-        copyBtn.textContent = "Copy Email";
-      }, 2000);
-    } catch {
-      copyBtn.textContent = email;
-    }
-  });
-}
-
-/* 8. Client-Side Contact Form Validation */
-function initContactForm() {
-  const form = document.getElementById("contact-form");
-  const feedback = document.getElementById("form-feedback");
-  if (!form || !feedback) return;
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const nameInput = document.getElementById("sender-name");
-    const emailInput = document.getElementById("sender-email");
-    const messageInput = document.getElementById("sender-message");
-
-    const name = (nameInput?.value || "").trim();
-    const email = (emailInput?.value || "").trim();
-    const message = (messageInput?.value || "").trim();
-
-    feedback.classList.remove("is-success", "is-error");
-
-    if (!name || !email || !message) {
-      feedback.classList.add("is-error");
-      feedback.textContent = "Please complete your name, email address, and message.";
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      feedback.classList.add("is-error");
-      feedback.textContent = "Please enter a valid email address.";
-      emailInput?.focus();
-      return;
-    }
-
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-    const mailtoHref = `mailto:piankate.legarde@wvsu.edu.ph?subject=${subject}&body=${body}`;
-
-    feedback.classList.add("is-success");
-    feedback.textContent = `Message ready for ${name}. `;
-    const mailtoLink = document.createElement("a");
-    mailtoLink.href = mailtoHref;
-    mailtoLink.className = "contact-link";
-    mailtoLink.textContent = "Open in email client";
-    feedback.appendChild(mailtoLink);
-    feedback.appendChild(document.createTextNode("."));
-    form.reset();
+    if (event.key === "Escape" && !modal.hidden) closeModal();
   });
 }

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name | Open Source Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name: web and open source projects built for CIT 240 Open Source Programming.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3.3 (CSS only, bundled locally) then custom styles that override it -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand logo" href="#about" aria-label="Your Name, home">Your Name</a>
+        <button class="navbar-toggler nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="primary-nav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#opensource">Open Source</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item ms-lg-2">
+              <button class="btn btn-sm btn-outline-secondary rounded-pill theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- About / Hero -->
+    <section id="about" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7 order-2 order-lg-1">
+            <p class="role">Junior Full-Stack &amp; Open Source Developer</p>
+            <h1 class="display-4">I build web tools you can read, fork, and improve.</h1>
+            <p class="lead">I'm a Computer Information Technology student at [Your University]. In CIT 240 I learned to ship software the open source way: version control, public code, clear documentation, and community review.</p>
+            <p><strong>Career goal:</strong> a junior developer or DevOps role where I can contribute to open source while growing my backend and Linux skills.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-primary btn-lg" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub profile</a>
+              <a class="btn btn-outline-primary btn-lg" href="https://www.linkedin.com/in/YOUR-USERNAME" target="_blank" rel="noopener">LinkedIn profile</a>
+              <a class="btn btn-link btn-lg" href="#projects">See my projects</a>
+            </div>
+          </div>
+          <figure class="col-8 col-sm-6 col-lg-5 order-1 order-lg-2 mx-auto hero-photo">
+            <img class="img-fluid rounded-circle" src="assets/profile.svg" alt="Portrait of Your Name" width="400" height="400">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Technical skills</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+          <div class="col">
+            <article class="card h-100 skill-group">
+              <div class="card-body">
+                <h3 class="card-title">Languages</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge skill-badge">HTML5</li><li class="badge skill-badge">CSS3</li><li class="badge skill-badge">JavaScript</li><li class="badge skill-badge">Python</li><li class="badge skill-badge">PHP</li><li class="badge skill-badge">SQL</li><li class="badge skill-badge">Bash</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100 skill-group">
+              <div class="card-body">
+                <h3 class="card-title">Tools &amp; platforms</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge skill-badge">Git</li><li class="badge skill-badge">GitHub</li><li class="badge skill-badge">GitHub Pages</li><li class="badge skill-badge">Docker</li><li class="badge skill-badge">Linux</li><li class="badge skill-badge">VS Code</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100 skill-group">
+              <div class="card-body">
+                <h3 class="card-title">Databases &amp; servers</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge skill-badge">MySQL</li><li class="badge skill-badge">SQLite</li><li class="badge skill-badge">Apache</li><li class="badge skill-badge">Nginx</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100 skill-group">
+              <div class="card-body">
+                <h3 class="card-title">Practices</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge skill-badge">Responsive design</li><li class="badge skill-badge">Accessibility</li><li class="badge skill-badge">Code review</li><li class="badge skill-badge">Technical writing</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="section alt">
+      <div class="container">
+        <h2>Featured projects</h2>
+        <div class="btn-group flex-wrap mb-4 filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="python" aria-pressed="false">Python</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="linux" aria-pressed="false">Linux</button>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 project-col" data-category="web">
+            <article class="card h-100 project-card">
+              <img class="card-img-top" src="assets/project1.svg" alt="Screenshot of the LAMP Task Tracker dashboard" loading="lazy" width="640" height="400">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title">LAMP Task Tracker</h3>
+                <p class="card-text">A multi-user task manager with login, CRUD operations, and a MySQL back end. Runs in Docker containers with one command.</p>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mt-auto mb-0">
+                  <li class="badge tag">PHP</li><li class="badge tag">MySQL</li><li class="badge tag">Docker</li><li class="badge tag">CSS</li>
+                </ul>
+              </div>
+              <div class="card-footer d-flex gap-2">
+                <a class="btn btn-sm btn-outline-primary" href="https://github.com/YOUR-USERNAME/lamp-task-tracker" target="_blank" rel="noopener">Source code</a>
+                <a class="btn btn-sm btn-primary" href="https://YOUR-USERNAME.github.io/lamp-task-tracker/" target="_blank" rel="noopener">Live demo</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 project-col" data-category="python linux">
+            <article class="card h-100 project-card">
+              <img class="card-img-top" src="assets/project2.svg" alt="Screenshot of the Python Log Analyzer terminal report" loading="lazy" width="640" height="400">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title">Python Log Analyzer</h3>
+                <p class="card-text">A command-line tool that parses Apache access logs and reports top pages, error rates, and suspicious IP activity.</p>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mt-auto mb-0">
+                  <li class="badge tag">Python</li><li class="badge tag">Regex</li><li class="badge tag">Linux</li><li class="badge tag">pytest</li>
+                </ul>
+              </div>
+              <div class="card-footer d-flex gap-2">
+                <a class="btn btn-sm btn-outline-primary" href="https://github.com/YOUR-USERNAME/log-analyzer" target="_blank" rel="noopener">Source code</a>
+                <a class="btn btn-sm btn-primary" href="https://YOUR-USERNAME.github.io/log-analyzer/" target="_blank" rel="noopener">Live demo</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 project-col" data-category="linux">
+            <article class="card h-100 project-card">
+              <img class="card-img-top" src="assets/project3.svg" alt="Screenshot of the Linux Server Toolkit documentation site" loading="lazy" width="640" height="400">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title">Linux Server Toolkit</h3>
+                <p class="card-text">Bash scripts that automate user setup, backups, and firewall rules on Ubuntu, documented with a searchable web guide.</p>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mt-auto mb-0">
+                  <li class="badge tag">Bash</li><li class="badge tag">Linux</li><li class="badge tag">Cron</li><li class="badge tag">HTML/CSS</li>
+                </ul>
+              </div>
+              <div class="card-footer d-flex gap-2">
+                <a class="btn btn-sm btn-outline-primary" href="https://github.com/YOUR-USERNAME/linux-toolkit" target="_blank" rel="noopener">Source code</a>
+                <a class="btn btn-sm btn-primary" href="https://YOUR-USERNAME.github.io/linux-toolkit/" target="_blank" rel="noopener">Live demo</a>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="filter-empty text-body-secondary mt-3" hidden>No projects match this filter yet.</p>
+      </div>
+    </section>
+
+    <!-- Open Source & Capstone -->
+    <section id="opensource" class="section">
+      <div class="container">
+        <h2>Open source &amp; capstone showcase</h2>
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <article class="card h-100 project-card">
+              <img class="card-img-top" src="assets/project4.svg" alt="Pull request with documentation improvements" loading="lazy" width="640" height="400">
+              <div class="card-body">
+                <h3 class="card-title">Documentation contribution</h3>
+                <p class="card-text">Opened a pull request to an open source project that clarified installation steps and fixed broken links. It was reviewed and merged by a maintainer.</p>
+                <a class="btn btn-sm btn-outline-primary" href="https://github.com/OWNER/REPO/pull/0" target="_blank" rel="noopener">View pull request</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="card h-100 project-card capstone">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title">CIT 240 capstone: this portfolio</h3>
+                <p class="card-text">Hand-coded with semantic HTML5, custom CSS Grid and Flexbox layered over Bootstrap 5, and vanilla JavaScript. Versioned with Git, documented in a README, and deployed on GitHub Pages.</p>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-3">
+                  <li class="badge tag">HTML5</li><li class="badge tag">CSS3</li><li class="badge tag">Bootstrap 5</li><li class="badge tag">JavaScript</li><li class="badge tag">GitHub Pages</li>
+                </ul>
+                <div class="mt-auto">
+                  <a class="btn btn-sm btn-primary" href="https://github.com/YOUR-USERNAME/YOUR-USERNAME.github.io" target="_blank" rel="noopener">View repository</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <ul class="highlights">
+          <li>Practiced the fork, branch, commit, pull request workflow.</li>
+          <li>Chose and applied open source licenses (MIT, GPL) to my projects.</li>
+          <li>Wrote README files and contribution guides for each repository.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-8">
+          <h2>Contact</h2>
+          <p>Open to internships, junior roles, and open source collaboration.</p>
+          <p><a class="mail" href="mailto:you@example.com">you@example.com</a></p>
+          <p>Phone: +63 000 000 0000<br>Location: Cebu City, Philippines</p>
+        </div>
+        <div class="col-md-4">
+          <h3>Find me online</h3>
+          <ul class="list-unstyled d-flex gap-3 social">
+            <li><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/YOUR-USERNAME" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">&copy; <span id="year">2026</span> Your Name. Built for CIT 240 with HTML, CSS, Bootstrap, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

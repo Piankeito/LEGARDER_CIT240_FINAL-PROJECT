@@ -1,893 +1,369 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Piankate Legarde — CIT 240 Portfolio</title>
-    <meta
-      name="description"
-      content="Personal web portfolio for Piankate Legarde built with semantic HTML5, responsive CSS3, and vanilla JavaScript for CIT 240: Open Source Programming."
-    />
-    <meta property="og:title" content="Piankate Legarde — CIT 240 Portfolio" />
-    <meta
-      property="og:description"
-      content="Personal web portfolio for Piankate Legarde built with semantic HTML5, responsive CSS3, and vanilla JavaScript for CIT 240: Open Source Programming."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pian Kate Legarde | Open Source Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Pian Kate Legarde (@Piankeito): web and open source projects built for CIT 240 Open Source Programming at West Visayas State University.">
+  <meta property="og:title" content="Pian Kate Legarde | Open Source Developer Portfolio">
+  <meta property="og:description" content="Portfolio of Pian Kate Legarde (@Piankeito): web and open source projects built for CIT 240 Open Source Programming at West Visayas State University.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3.3 CSS then custom styles that override it -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <header class="site-header" id="top">
-      <div class="container header-inner">
-        <a href="#about" class="brand-wordmark">Piankate Legarde</a>
-
-        <nav class="primary-nav" aria-label="Primary navigation">
-          <ul class="nav-list">
-            <li><a href="#about" class="nav-link is-active">About</a></li>
-            <li><a href="#skills" class="nav-link">Skills</a></li>
-            <li><a href="#projects" class="nav-link">Projects</a></li>
-            <li><a href="#showcase" class="nav-link">Showcase</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand logo" href="#about" aria-label="Pian Kate Legarde, home">Pian Kate Legarde</a>
+        <button class="navbar-toggler nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="primary-nav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#opensource">Open Source</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item ms-lg-2">
+              <button class="btn btn-sm btn-outline-secondary rounded-pill theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+            </li>
           </ul>
-        </nav>
-
-        <div class="header-actions">
-          <a href="#contact" class="header-cta">Get in Touch</a>
-          <button
-            type="button"
-            class="mobile-menu-btn"
-            id="mobile-menu-toggle"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="mobile-drawer"
-          >
-            <span class="menu-bar" aria-hidden="true"></span>
-            <span class="menu-bar" aria-hidden="true"></span>
-            <span class="menu-bar" aria-hidden="true"></span>
-          </button>
         </div>
       </div>
+    </nav>
+  </header>
 
-      <div class="mobile-drawer" id="mobile-drawer" hidden>
-        <nav aria-label="Mobile navigation">
-          <ul class="mobile-nav-list">
-            <li><a href="#about" class="mobile-nav-link">About</a></li>
-            <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
-            <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
-            <li><a href="#showcase" class="mobile-nav-link">Showcase</a></li>
-            <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main-content">
-      <section id="about" class="hero-section" aria-labelledby="hero-heading">
-        <div class="container">
-          <div class="hero-toolbar">
-            <p class="hero-kicker">
-              CIT 240: Open Source Programming · West Visayas State University
+  <main id="main">
+    <!-- About / Hero -->
+    <section id="about" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7 order-2 order-lg-1">
+            <p class="role">Junior Full-Stack &amp; Open Source Developer · BSIT Software Technology</p>
+            <h1 class="display-4">I build web tools you can read, fork, and improve.</h1>
+            <p class="lead">
+              I'm <strong>Pian Kate Legarde</strong>, a Bachelor of Science in Information Technology student majoring in Software Technology at West Visayas State University–Lambunao Campus and President of Byte Club. In CIT 240 I learned to ship software the open source way: version control, public code, clear documentation, and community review.
             </p>
-            <button
-              type="button"
-              class="theme-toggle"
-              id="theme-toggle"
-              aria-pressed="false"
-              aria-label="Switch to dark theme"
-            >
-              <svg
-                class="theme-icon theme-icon--moon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-              <svg
-                class="theme-icon theme-icon--sun"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2" />
-                <path d="M12 20v2" />
-                <path d="m4.93 4.93 1.41 1.41" />
-                <path d="m17.66 17.66 1.41 1.41" />
-                <path d="M2 12h2" />
-                <path d="M20 12h2" />
-                <path d="m6.34 17.66-1.41 1.41" />
-                <path d="m19.07 4.93-1.41 1.41" />
-              </svg>
-              <span id="theme-label">Dark Mode</span>
-            </button>
-          </div>
-
-          <div class="hero-split">
-            <div class="hero-copy">
-              <h1 id="hero-heading" class="hero-title">
-                Open source software built for clarity, resilience, and everyday speed.
-              </h1>
-              <p class="hero-role">
-                Open Source Developer &amp; CIT Capstone Author · Iloilo City, Philippines
-              </p>
-              <p class="hero-bio">
-                I am Piankate Legarde, a Computer Information Technology student at West Visayas
-                State University focusing on web standards, Linux developer tooling, and accessible
-                public software. My goal is to contribute reliable open-source tools and build clean,
-                maintainable systems without unnecessary abstraction.
-              </p>
-
-              <div class="hero-actions">
-                <a href="#projects" class="btn btn--primary">Explore Projects</a>
-                <a
-                  href="https://github.com/piankatelegarde"
-                  class="btn btn--secondary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub Profile
-                </a>
-                <a
-                  href="https://linkedin.com/in/piankatelegarde"
-                  class="btn btn--secondary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn Profile
-                </a>
-              </div>
-            </div>
-
-            <div class="hero-media">
-              <figure class="portrait-frame">
-                <img
-                  src="./assets/profile.svg"
-                  alt="Editorial workspace portrait and developer configuration card for Piankate Legarde"
-                  width="640"
-                  height="720"
-                  referrerpolicy="no-referrer"
-                  class="portrait-image"
-                />
-                <figcaption class="portrait-fallback" aria-hidden="true">
-                  Piankate Legarde · CIT 240 Portfolio
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div class="metrics-strip" aria-label="Portfolio summary highlights">
-            <div class="metric-item">
-              <span class="metric-value">12+</span>
-              <span class="metric-label">Open Source Repositories</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-value">4</span>
-              <span class="metric-label">CIT 240 Capstone Builds</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-value">640+</span>
-              <span class="metric-label">Git Commits in 2026</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-value">100%</span>
-              <span class="metric-label">Vanilla Web Architecture</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="editorial-ribbon" aria-hidden="true">
-        <div class="ribbon-track">
-          <span>Selected Works</span>
-          <span>·</span>
-          <span>Open Source Programming</span>
-          <span>·</span>
-          <span>Semantic HTML5 &amp; CSS3</span>
-          <span>·</span>
-          <span>Vanilla JavaScript</span>
-          <span>·</span>
-          <span>GitHub Pages Deployment</span>
-          <span>·</span>
-          <span>Selected Works</span>
-          <span>·</span>
-          <span>Open Source Programming</span>
-          <span>·</span>
-          <span>Semantic HTML5 &amp; CSS3</span>
-          <span>·</span>
-          <span>Vanilla JavaScript</span>
-          <span>·</span>
-          <span>GitHub Pages Deployment</span>
-        </div>
-      </div>
-
-      <section id="skills" class="section-block" aria-labelledby="skills-heading">
-        <div class="container">
-          <div class="section-header">
-            <h2 id="skills-heading" class="section-title">01. Technical Skills Matrix</h2>
-            <p class="section-subtitle">
-              Core languages, client-side web standards, and open-source engineering tools practiced
-              across CIT 240 coursework and personal repositories.
+            <p>
+              <strong>Career goal:</strong> a junior developer or technical systems role where I can contribute to open source while growing my full-stack web, database, and skills—building on hands-on technical immersion experience at King's Radio Station.
             </p>
-          </div>
-
-          <div class="skills-grid">
-            <article class="skill-group">
-              <h3 class="skill-group-title">Languages</h3>
-              <ul class="skill-list">
-                <li class="skill-row">
-                  <span class="skill-name">HTML5</span>
-                  <span class="skill-focus">Semantic &amp; ARIA</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">CSS3</span>
-                  <span class="skill-focus">Grid, Flexbox &amp; Media Queries</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">JavaScript (ES6+)</span>
-                  <span class="skill-focus">DOM &amp; Client State</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">Python</span>
-                  <span class="skill-focus">CLI &amp; Scripting</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">PHP</span>
-                  <span class="skill-focus">Server Endpoints</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">SQL</span>
-                  <span class="skill-focus">Relational Queries</span>
-                </li>
-              </ul>
-            </article>
-
-            <article class="skill-group">
-              <h3 class="skill-group-title">Web &amp; Architecture</h3>
-              <ul class="skill-list">
-                <li class="skill-row">
-                  <span class="skill-name">Responsive Design</span>
-                  <span class="skill-focus">Mobile-First Layouts</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">Accessibility (WCAG AA)</span>
-                  <span class="skill-focus">Keyboard &amp; Contrast</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">RESTful APIs</span>
-                  <span class="skill-focus">JSON &amp; Fetch</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">Node.js</span>
-                  <span class="skill-focus">Build &amp; Tooling</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">Static Site Generation</span>
-                  <span class="skill-focus">Zero-Bloat Delivery</span>
-                </li>
-              </ul>
-            </article>
-
-            <article class="skill-group">
-              <h3 class="skill-group-title">Developer Tools</h3>
-              <ul class="skill-list">
-                <li class="skill-row">
-                  <span class="skill-name">Git &amp; GitHub</span>
-                  <span class="skill-focus">Conventional Commits</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">Linux (Ubuntu / Bash)</span>
-                  <span class="skill-focus">Shell Automation</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">Docker</span>
-                  <span class="skill-focus">Local Containers</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">GitHub Pages</span>
-                  <span class="skill-focus">Static Hosting &amp; Actions</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">VS Code</span>
-                  <span class="skill-focus">Debugging &amp; Linting</span>
-                </li>
-              </ul>
-            </article>
-
-            <article class="skill-group">
-              <h3 class="skill-group-title">Databases &amp; Testing</h3>
-              <ul class="skill-list">
-                <li class="skill-row">
-                  <span class="skill-name">MySQL</span>
-                  <span class="skill-focus">Schema Modeling</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">PostgreSQL</span>
-                  <span class="skill-focus">Relational Integrity</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">SQLite</span>
-                  <span class="skill-focus">Embedded Storage</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">Pytest</span>
-                  <span class="skill-focus">Automated Tests</span>
-                </li>
-                <li class="skill-row">
-                  <span class="skill-name">Lighthouse Audits</span>
-                  <span class="skill-focus">Performance &amp; SEO</span>
-                </li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="section-block section-block--alt" aria-labelledby="projects-heading">
-        <div class="container">
-          <div class="projects-top">
-            <div class="section-header">
-              <h2 id="projects-heading" class="section-title">02. Featured Projects</h2>
-              <p class="section-subtitle">
-                Selected open-source tools, relational web applications, and CIT 240 capstone
-                deliverables with source code and interactive previews.
-              </p>
-            </div>
-
-            <div class="filter-bar-wrap">
-              <div class="filter-bar" role="group" aria-label="Filter projects by category">
-                <button
-                  type="button"
-                  class="filter-btn is-active"
-                  data-filter="all"
-                  aria-pressed="true"
-                >
-                  All Projects
-                </button>
-                <button
-                  type="button"
-                  class="filter-btn"
-                  data-filter="open-source"
-                  aria-pressed="false"
-                >
-                  Open Source
-                </button>
-                <button
-                  type="button"
-                  class="filter-btn"
-                  data-filter="web-systems"
-                  aria-pressed="false"
-                >
-                  Web Systems
-                </button>
-                <button
-                  type="button"
-                  class="filter-btn"
-                  data-filter="cli-tooling"
-                  aria-pressed="false"
-                >
-                  CLI &amp; Tooling
-                </button>
-              </div>
-              <p class="filter-status" id="filter-status" aria-live="polite">
-                Showing 4 of 4 projects
-              </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-primary btn-lg" href="https://github.com/Piankeito" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+              <a class="btn btn-outline-primary btn-lg" href="https://www.linkedin.com/in/pian-kate-legarde-378329423" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+              <a class="btn btn-link btn-lg" href="#projects">See my projects</a>
             </div>
           </div>
-
-          <div class="projects-grid" id="projects-grid">
-            <article
-              class="project-card"
-              data-categories="open-source cli-tooling"
-              data-project-id="looma"
-            >
-              <button
-                type="button"
-                class="project-media-btn"
-                data-open-project="looma"
-                aria-label="Inspect Looma CLI live demo and architecture preview"
-              >
-                <figure class="project-media">
-                  <img
-                    src="./assets/project1.svg"
-                    alt="Terminal interface screenshot of Looma CLI validating conventional git commits"
-                    width="800"
-                    height="600"
-                    referrerpolicy="no-referrer"
-                    class="project-img"
-                  />
-                  <span class="media-fallback" aria-hidden="true">Looma CLI Preview</span>
-                </figure>
-              </button>
-
-              <div class="project-body">
-                <div class="project-meta">
-                  <span>Open Source</span>
-                  <span aria-hidden="true">·</span>
-                  <span>CLI &amp; Tooling</span>
-                  <span aria-hidden="true">·</span>
-                  <span>2026</span>
-                </div>
-                <h3 class="project-title">Looma CLI — Git Commit &amp; Changelog Linter</h3>
-                <p class="project-desc">
-                  Command-line utility that validates Conventional Commits across branch ranges,
-                  catches missing scopes in CI hooks, and compiles clean Markdown release notes.
-                </p>
-                <p class="project-stack">Python · Click · Git · Pytest</p>
-
-                <div class="project-links">
-                  <a
-                    href="#demo-looma"
-                    class="project-link project-link--primary"
-                    data-open-project="looma"
-                  >
-                    Live Demo
-                  </a>
-                  <a
-                    href="https://github.com/piankatelegarde/looma-cli"
-                    class="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub Source
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="project-card"
-              data-categories="open-source web-systems"
-              data-project-id="harbordb"
-            >
-              <button
-                type="button"
-                class="project-media-btn"
-                data-open-project="harbordb"
-                aria-label="Inspect HarborDB live demo and schema explorer preview"
-              >
-                <figure class="project-media">
-                  <img
-                    src="./assets/project2.svg"
-                    alt="Entity relationship diagram interface of HarborDB MySQL Schema Visualizer"
-                    width="800"
-                    height="600"
-                    referrerpolicy="no-referrer"
-                    class="project-img"
-                  />
-                  <span class="media-fallback" aria-hidden="true">HarborDB Preview</span>
-                </figure>
-              </button>
-
-              <div class="project-body">
-                <div class="project-meta">
-                  <span>Open Source</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Web Systems</span>
-                  <span aria-hidden="true">·</span>
-                  <span>2026</span>
-                </div>
-                <h3 class="project-title">HarborDB — Lightweight MySQL Schema Visualizer</h3>
-                <p class="project-desc">
-                  Browser-based entity relationship diagrammer that parses SQL DDL files client-side
-                  to map primary keys, foreign-key constraints, and clean table exports.
-                </p>
-                <p class="project-stack">JavaScript · HTML5 · PHP · MySQL</p>
-
-                <div class="project-links">
-                  <a
-                    href="#demo-harbordb"
-                    class="project-link project-link--primary"
-                    data-open-project="harbordb"
-                  >
-                    Live Demo
-                  </a>
-                  <a
-                    href="https://github.com/piankatelegarde/harbordb"
-                    class="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub Source
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="project-card"
-              data-categories="web-systems"
-              data-project-id="transit"
-            >
-              <button
-                type="button"
-                class="project-media-btn"
-                data-open-project="transit"
-                aria-label="Inspect Iloilo Campus Transit Board live demo preview"
-              >
-                <figure class="project-media">
-                  <img
-                    src="./assets/project3.svg"
-                    alt="Route timetable interface of Iloilo Campus Transit Board"
-                    width="800"
-                    height="600"
-                    referrerpolicy="no-referrer"
-                    class="project-img"
-                  />
-                  <span class="media-fallback" aria-hidden="true">Campus Transit Preview</span>
-                </figure>
-              </button>
-
-              <div class="project-body">
-                <div class="project-meta">
-                  <span>Web Systems</span>
-                  <span aria-hidden="true">·</span>
-                  <span>CIT 240 Capstone</span>
-                  <span aria-hidden="true">·</span>
-                  <span>2026</span>
-                </div>
-                <h3 class="project-title">Iloilo Campus Transit &amp; Schedule Board</h3>
-                <p class="project-desc">
-                  Zero-framework student commuter guide built with CSS Grid and offline-cached JSON
-                  timetables covering La Paz, Jaro, and WVSU campus jeepney routes.
-                </p>
-                <p class="project-stack">HTML5 · CSS3 Grid · Vanilla JS · JSON</p>
-
-                <div class="project-links">
-                  <a
-                    href="#demo-transit"
-                    class="project-link project-link--primary"
-                    data-open-project="transit"
-                  >
-                    Live Demo
-                  </a>
-                  <a
-                    href="https://github.com/piankatelegarde/iloilo-campus-transit"
-                    class="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub Source
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="project-card"
-              data-categories="open-source cli-tooling"
-              data-project-id="docuforge"
-            >
-              <button
-                type="button"
-                class="project-media-btn"
-                data-open-project="docuforge"
-                aria-label="Inspect DocuForge Markdown static site builder live demo"
-              >
-                <figure class="project-media">
-                  <img
-                    src="./assets/project4.svg"
-                    alt="Split pane markdown compiler preview of DocuForge Static Site Builder"
-                    width="800"
-                    height="600"
-                    referrerpolicy="no-referrer"
-                    class="project-img"
-                  />
-                  <span class="media-fallback" aria-hidden="true">DocuForge Preview</span>
-                </figure>
-              </button>
-
-              <div class="project-body">
-                <div class="project-meta">
-                  <span>Open Source</span>
-                  <span aria-hidden="true">·</span>
-                  <span>CLI &amp; Tooling</span>
-                  <span aria-hidden="true">·</span>
-                  <span>2025</span>
-                </div>
-                <h3 class="project-title">DocuForge — Markdown-to-Static-Site Builder</h3>
-                <p class="project-desc">
-                  Minimal static documentation generator converting structured Markdown folders into
-                  accessible HTML5 course handbooks ready for instant GitHub Pages deployment.
-                </p>
-                <p class="project-stack">Node.js · Vanilla JS · Docker · GitHub Actions</p>
-
-                <div class="project-links">
-                  <a
-                    href="#demo-docuforge"
-                    class="project-link project-link--primary"
-                    data-open-project="docuforge"
-                  >
-                    Live Demo
-                  </a>
-                  <a
-                    href="https://github.com/piankatelegarde/docuforge"
-                    class="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub Source
-                  </a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="showcase" class="section-block" aria-labelledby="showcase-heading">
-        <div class="container">
-          <div class="section-header">
-            <h2 id="showcase-heading" class="section-title">
-              03. Open Source &amp; Capstone Showcase
-            </h2>
-            <p class="section-subtitle">
-              Key deliverables, collaborative workflows, and community contributions developed
-              throughout CIT 240: Open Source Programming.
-            </p>
-          </div>
-
-          <div class="showcase-grid">
-            <article class="showcase-card">
-              <div class="showcase-meta">
-                <span>Capstone Deliverable</span>
-                <span aria-hidden="true">·</span>
-                <span>CIT 240</span>
-              </div>
-              <h3 class="showcase-title">Vanilla Web Stack Architecture</h3>
-              <p class="showcase-desc">
-                Engineered this personal portfolio from first principles using semantic HTML5
-                landmarks, custom CSS variables with mobile-first media queries, and modular
-                vanilla JavaScript without external framework dependencies.
-              </p>
-              <p class="showcase-outcome">Outcome: 100% static GitHub Pages compatibility</p>
-            </article>
-
-            <article class="showcase-card">
-              <div class="showcase-meta">
-                <span>Open Source</span>
-                <span aria-hidden="true">·</span>
-                <span>Upstream PRs</span>
-              </div>
-              <h3 class="showcase-title">Documentation &amp; Accessibility Patches</h3>
-              <p class="showcase-desc">
-                Contributed keyboard focus-visible improvements, README setup guides, and issue
-                reproduction templates to student-led open-source repositories and Linux study labs.
-              </p>
-              <p class="showcase-outcome">Outcome: 14 merged pull requests across 5 repos</p>
-            </article>
-
-            <article class="showcase-card">
-              <div class="showcase-meta">
-                <span>DevOps Lab</span>
-                <span aria-hidden="true">·</span>
-                <span>Reproducibility</span>
-              </div>
-              <h3 class="showcase-title">Containerized PHP &amp; MySQL Environments</h3>
-              <p class="showcase-desc">
-                Authored standardized Docker Compose templates and SQL seed scripts so CIT 240 lab
-                teams can spin up identical Apache, PHP, and MySQL sandboxes in one command.
-              </p>
-              <p class="showcase-outcome">Outcome: Zero-drift setup across Linux &amp; Windows</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="section-block section-block--alt" aria-labelledby="contact-heading">
-        <div class="container">
-          <div class="contact-split">
-            <div class="contact-info">
-              <h2 id="contact-heading" class="section-title">04. Contact &amp; Collaboration</h2>
-              <p class="section-subtitle">
-                Open to open-source collaborations, peer code reviews, and junior web engineering
-                internships. Reach out directly via email or social links below.
-              </p>
-
-              <dl class="contact-details">
-                <div class="contact-detail-row">
-                  <dt>Direct Email</dt>
-                  <dd class="email-row">
-                    <a href="mailto:piankate.legarde@wvsu.edu.ph" class="contact-link">
-                      piankate.legarde@wvsu.edu.ph
-                    </a>
-                    <button
-                      type="button"
-                      class="copy-email-btn"
-                      id="copy-email-btn"
-                      data-email="piankate.legarde@wvsu.edu.ph"
-                    >
-                      Copy Email
-                    </button>
-                  </dd>
-                </div>
-                <div class="contact-detail-row">
-                  <dt>Institution</dt>
-                  <dd>West Visayas State University · CIT 240</dd>
-                </div>
-                <div class="contact-detail-row">
-                  <dt>Location</dt>
-                  <dd>Iloilo City, Western Visayas, Philippines</dd>
-                </div>
-                <div class="contact-detail-row">
-                  <dt>Profiles</dt>
-                  <dd class="social-links-inline">
-                    <a
-                      href="https://github.com/piankatelegarde"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="contact-link"
-                    >
-                      GitHub
-                    </a>
-                    <span aria-hidden="true">·</span>
-                    <a
-                      href="https://linkedin.com/in/piankatelegarde"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="contact-link"
-                    >
-                      LinkedIn
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            <form class="contact-form" id="contact-form" novalidate>
-              <h3 class="form-title">Send a Message</h3>
-              <div class="form-field">
-                <label for="sender-name">Your Name</label>
-                <input
-                  type="text"
-                  id="sender-name"
-                  name="name"
-                  placeholder="Alex Rivera"
-                  required
-                  autocomplete="name"
-                />
-              </div>
-
-              <div class="form-field">
-                <label for="sender-email">Email Address</label>
-                <input
-                  type="email"
-                  id="sender-email"
-                  name="email"
-                  placeholder="alex@example.org"
-                  required
-                  autocomplete="email"
-                />
-              </div>
-
-              <div class="form-field">
-                <label for="sender-message">Message</label>
-                <textarea
-                  id="sender-message"
-                  name="message"
-                  rows="4"
-                  placeholder="Share project details, open-source questions, or feedback..."
-                  required
-                ></textarea>
-              </div>
-
-              <div class="form-actions">
-                <button type="submit" class="btn btn--primary">Prepare Email Draft</button>
-              </div>
-              <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">
-          &copy; 2026 Piankate Legarde · Built with Semantic HTML5, CSS3 &amp; Vanilla JavaScript.
-        </p>
-        <div class="footer-links">
-          <a href="https://github.com/piankatelegarde" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          <span aria-hidden="true">·</span>
-          <a href="https://linkedin.com/in/piankatelegarde" target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
-          <span aria-hidden="true">·</span>
-          <a href="mailto:piankate.legarde@wvsu.edu.ph">Email</a>
-          <span aria-hidden="true">·</span>
-          <a href="#top">Back to Top</a>
-        </div>
-      </div>
-    </footer>
-
-    <!-- Interactive Lightbox & Live Demo Modal -->
-    <div
-      class="modal-backdrop"
-      id="project-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-title"
-      hidden
-    >
-      <div class="modal-dialog">
-        <div class="modal-header">
-          <div>
-            <p class="modal-kicker" id="modal-kicker"></p>
-            <h2 class="modal-title" id="modal-title"></h2>
-          </div>
-          <button
-            type="button"
-            class="modal-close"
-            id="modal-close"
-            aria-label="Close project preview"
-          >
-            &times;
-          </button>
-        </div>
-
-        <div class="modal-body">
-          <div class="modal-visual">
+          <figure class="col-8 col-sm-6 col-lg-5 order-1 order-lg-2 mx-auto hero-photo">
             <img
-              id="modal-image"
-              src="./assets/project1.svg"
-              alt=""
-              width="800"
-              height="600"
+              class="img-fluid rounded-circle"
+              src="/assets/aistudio/pian_26480621.png"
+              alt="Portrait of Pian Kate Legarde"
+              width="400"
+              height="400"
               referrerpolicy="no-referrer"
-            />
+            >
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Technical skills</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+          <div class="col">
+            <article class="card h-100 skill-group">
+              <div class="card-body">
+                <h3 class="card-title">Languages</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge skill-badge">HTML5</li>
+                  <li class="badge skill-badge">CSS3</li>
+                  <li class="badge skill-badge">JavaScript</li>
+                  <li class="badge skill-badge">Python</li>
+                  <li class="badge skill-badge">PHP</li>
+                  <li class="badge skill-badge">SQL</li>
+                  <li class="badge skill-badge">Bash</li>
+                </ul>
+              </div>
+            </article>
           </div>
+          <div class="col">
+            <article class="card h-100 skill-group">
+              <div class="card-body">
+                <h3 class="card-title">Tools &amp; platforms</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge skill-badge">Git</li>
+                  <li class="badge skill-badge">GitHub</li>
+                  <li class="badge skill-badge">GitHub Pages</li>
+                  <li class="badge skill-badge">Docker</li>
+                  <li class="badge skill-badge">Linux</li>
+                  <li class="badge skill-badge">VS Code</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100 skill-group">
+              <div class="card-body">
+                <h3 class="card-title">Databases &amp; servers</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge skill-badge">MySQL</li>
+                  <li class="badge skill-badge">SQLite</li>
+                  <li class="badge skill-badge">Apache</li>
+                  <li class="badge skill-badge">Nginx</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100 skill-group">
+              <div class="card-body">
+                <h3 class="card-title">Practices</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge skill-badge">Responsive design</li>
+                  <li class="badge skill-badge">Accessibility</li>
+                  <li class="badge skill-badge">PC troubleshooting</li>
+                  <li class="badge skill-badge">Code review</li>
+                  <li class="badge skill-badge">Technical writing</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="modal-details">
-            <p class="modal-description" id="modal-description"></p>
-            <p class="modal-stack" id="modal-stack"></p>
+    <!-- Featured Projects + Data-Driven Statistics & D3 Pie Chart -->
+    <section id="projects" class="section alt">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+          <div>
+            <h2 class="mb-1">Featured projects</h2>
+            <p class="text-body-secondary mb-0">
+              Synced with starred GitHub repositories (<a href="https://github.com/Piankeito" target="_blank" rel="noopener noreferrer">@Piankeito</a>) with live language analytics and per-repository skill badges.
+            </p>
+          </div>
+          <div class="btn-group flex-wrap filters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="btn btn-outline-primary filter-btn" data-filter="html-css" aria-pressed="false">HTML &amp; CSS</button>
+            <button type="button" class="btn btn-outline-primary filter-btn" data-filter="javascript" aria-pressed="false">JavaScript</button>
+            <button type="button" class="btn btn-outline-primary filter-btn" data-filter="archive-2024" aria-pressed="false">2024 Projects</button>
+          </div>
+        </div>
 
-            <div class="interactive-demo-box" id="interactive-demo-box">
-              <!-- Populated dynamically by script.js per selected project -->
+        <!-- GitHub Sync Bar -->
+        <div class="card mb-4 github-sync-card">
+          <div class="card-body d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <label class="fw-semibold small mb-0" for="github-username-input">GitHub Sync:</label>
+              <input
+                type="text"
+                id="github-username-input"
+                class="form-control form-control-sm github-input"
+                value="Piankeito"
+                placeholder="GitHub username"
+                aria-label="GitHub username"
+              >
+              <select
+                id="github-scope-select"
+                class="form-select form-select-sm w-auto"
+                aria-label="GitHub repository filter"
+              >
+                <option value="starred" selected>Starred projects</option>
+                <option value="all">All public repos</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-primary" id="github-sync-btn">Sync GitHub</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="github-reset-btn" hidden>Show Starred 2024 Set</button>
+            </div>
+            <p class="small text-body-secondary mb-0" id="github-sync-status" aria-live="polite">
+              Syncing starred repositories from @Piankeito…
+            </p>
+          </div>
+        </div>
+
+        <!-- Data-Driven Statistics & D3 Pie Chart -->
+        <div class="card mb-4 analytics-card" aria-labelledby="analytics-heading">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 pb-3 mb-3 border-bottom">
+              <div>
+                <h3 id="analytics-heading" class="mb-1">Codebase statistics &amp; language distribution</h3>
+                <p class="small text-body-secondary mb-0" id="analytics-subtitle">
+                  Calculated dynamically from visible project metadata.
+                </p>
+              </div>
+              <span class="small font-monospace text-body-secondary" id="analytics-unit">Unit: Lines of Code (LOC)</span>
             </div>
 
-            <div class="modal-actions">
-              <a
-                href="#"
-                id="modal-github-link"
-                class="btn btn--primary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View GitHub Repository
-              </a>
-              <button type="button" class="btn btn--secondary" id="modal-dismiss">
-                Close Preview
-              </button>
+            <div class="row row-cols-2 row-cols-lg-4 g-3 mb-4">
+              <div class="col">
+                <div class="kpi-tile">
+                  <span class="kpi-label">Total lines of code</span>
+                  <span class="kpi-value" id="stat-total-loc">0</span>
+                </div>
+              </div>
+              <div class="col">
+                <div class="kpi-tile">
+                  <span class="kpi-label">Projects analyzed</span>
+                  <span class="kpi-value" id="stat-project-count">0</span>
+                </div>
+              </div>
+              <div class="col">
+                <div class="kpi-tile">
+                  <span class="kpi-label">Primary language</span>
+                  <span class="kpi-value" id="stat-top-language">—</span>
+                </div>
+              </div>
+              <div class="col">
+                <div class="kpi-tile">
+                  <span class="kpi-label" id="stat-github-repos-label">Starred GitHub repos</span>
+                  <span class="kpi-value" id="stat-github-repos">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row align-items-center g-4">
+              <div class="col-md-5 d-flex flex-column align-items-center">
+                <div
+                  id="language-pie-chart"
+                  class="d3-pie-host"
+                  role="img"
+                  aria-label="D3 pie chart of language distribution across projects"
+                ></div>
+                <p class="small font-monospace text-body-secondary text-center mt-2 mb-0" id="chart-hover-readout" aria-live="polite">
+                  Hover or click a slice, table row, or skill badge to inspect exact LOC.
+                </p>
+              </div>
+
+              <div class="col-md-7">
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0 language-table" aria-label="Language distribution breakdown">
+                    <thead>
+                      <tr>
+                        <th scope="col">Language</th>
+                        <th scope="col" class="text-end">Lines (LOC)</th>
+                        <th scope="col" class="text-end">Share</th>
+                      </tr>
+                    </thead>
+                    <tbody id="language-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Cards + Adjacent Dynamically Generated Skill Badges -->
+        <div id="projects-grid" class="d-flex flex-column gap-4"></div>
+        <p class="filter-empty text-body-secondary mt-3" hidden>No projects match this filter yet.</p>
+      </div>
+    </section>
+
+    <!-- Open Source & Capstone -->
+    <section id="opensource" class="section">
+      <div class="container">
+        <h2>Open source &amp; capstone showcase</h2>
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <article class="card h-100 project-card">
+              <img class="card-img-top" src="./assets/project4.svg" alt="Pull request with documentation improvements" loading="lazy" width="640" height="400">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title">Documentation &amp; Byte Club workflows</h3>
+                <p class="card-text">Led WVSU–Lambunao Byte Club open-source workshops covering clean README documentation, Conventional Commits, and pull-request peer reviews for student projects.</p>
+                <div class="mt-auto">
+                  <a class="btn btn-sm btn-outline-primary" href="https://github.com/Piankeito" target="_blank" rel="noopener noreferrer">View GitHub profile</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="card h-100 project-card capstone">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title">CIT 240 capstone: this portfolio</h3>
+                <p class="card-text">Built with semantic HTML5, custom CSS Grid and Flexbox layered over Bootstrap 5.3, vanilla JavaScript, live GitHub REST API sync (@Piankeito), dynamic repository skill badges, and a D3.js language distribution pie chart.</p>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-3">
+                  <li class="badge tag">HTML5</li>
+                  <li class="badge tag">CSS3</li>
+                  <li class="badge tag">Bootstrap 5</li>
+                  <li class="badge tag">JavaScript</li>
+                  <li class="badge tag">D3.js</li>
+                  <li class="badge tag">GitHub Pages</li>
+                </ul>
+                <div class="mt-auto">
+                  <a class="btn btn-sm btn-primary" href="https://github.com/Piankeito/LEGARDER_CIT240_FINAL-PROJECT" target="_blank" rel="noopener noreferrer">View repository</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <ul class="highlights">
+          <li>Practiced the fork, branch, commit, pull request workflow.</li>
+          <li>Chose and applied open source licenses (MIT, GPL) to my projects.</li>
+          <li>Wrote README files and contribution guides for each repository.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-8">
+          <h2>Contact</h2>
+          <p>Open to internships, junior roles, and open source collaboration.</p>
+          <p><a class="mail" href="mailto:piankate.legarde@wvsu.edu.ph">piankate.legarde@wvsu.edu.ph</a></p>
+          <p>West Visayas State University–Lambunao Campus<br>Location: Lambunao, Iloilo, Philippines</p>
+        </div>
+        <div class="col-md-4">
+          <h3>Find me online</h3>
+          <ul class="list-unstyled d-flex gap-3 social">
+            <li><a href="https://github.com/Piankeito" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/pian-kate-legarde-378329423" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">&copy; <span id="year">2026</span> Pian Kate Legarde. Built for CIT 240 with HTML, CSS, Bootstrap, JavaScript, and D3.js.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Live Demo Modal -->
+  <div class="demo-modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="card demo-modal-dialog">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <div>
+          <span class="small text-body-secondary" id="modal-kicker"></span>
+          <h3 class="h5 mb-0" id="modal-title"></h3>
+        </div>
+        <button type="button" class="btn-close" id="modal-close" aria-label="Close preview"></button>
+      </div>
+      <div class="card-body">
+        <div class="row g-4 align-items-start">
+          <div class="col-md-6">
+            <img id="modal-image" class="img-fluid rounded border" src="./assets/project1.svg" alt="" width="640" height="400">
+          </div>
+          <div class="col-md-6 d-flex flex-column gap-3">
+            <p class="mb-0" id="modal-description"></p>
+            <div class="p-3 rounded border font-monospace small modal-lang-box" id="modal-demo-box"></div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#" id="modal-github-link" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Source code</a>
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="modal-dismiss">Close</button>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <script type="module" src="./script.js"></script>
-  </body>
+  <script type="module" src="./script.js"></script>
+</body>
 </html>
