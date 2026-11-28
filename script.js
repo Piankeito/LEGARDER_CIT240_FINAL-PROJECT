@@ -32,6 +32,14 @@ const KNOWN_REPO_IMAGES = {
   "LEGARDER_CIT240_FINAL-PROJECT": "./assets/project5.svg",
 };
 
+const KNOWN_LIVE_URLS = {
+  HusbandryF: "https://piankeito.github.io/HusbandryF/",
+  cit206finalproject: "https://piankeito.github.io/cit206finalproject/",
+  finalcalc: "https://piankeito.github.io/finalcalc/",
+  Finalactivity: "https://piankeito.github.io/Finalactivity/",
+  "LEGARDER_CIT240_FINAL-PROJECT": "https://piankeito.github.io/LEGARDER_CIT240_FINAL-PROJECT/",
+};
+
 const FEATURED_PROJECTS = [
   {
     id: "gh-876539835",
@@ -41,7 +49,7 @@ const FEATURED_PROJECTS = [
     imageAlt: "Preview of the HusbandryF multi-page web project",
     description: KNOWN_REPO_SUMMARIES.HusbandryF,
     githubUrl: "https://github.com/Piankeito/HusbandryF",
-    liveUrl: "",
+    liveUrl: KNOWN_LIVE_URLS.HusbandryF,
     languages: {
       HTML: 867,
       CSS: 433,
@@ -55,7 +63,7 @@ const FEATURED_PROJECTS = [
     imageAlt: "Preview of the cit206finalproject web portfolio",
     description: KNOWN_REPO_SUMMARIES.cit206finalproject,
     githubUrl: "https://github.com/Piankeito/cit206finalproject",
-    liveUrl: "",
+    liveUrl: KNOWN_LIVE_URLS.cit206finalproject,
     languages: {
       HTML: 190,
       CSS: 129,
@@ -69,7 +77,7 @@ const FEATURED_PROJECTS = [
     imageAlt: "Preview of the finalcalc JavaScript calculator project",
     description: KNOWN_REPO_SUMMARIES.finalcalc,
     githubUrl: "https://github.com/Piankeito/finalcalc",
-    liveUrl: "",
+    liveUrl: KNOWN_LIVE_URLS.finalcalc,
     languages: {
       HTML: 96,
       JavaScript: 10,
@@ -83,7 +91,7 @@ const FEATURED_PROJECTS = [
     imageAlt: "Preview of the Finalactivity Sign-In and Log-In form project",
     description: KNOWN_REPO_SUMMARIES.Finalactivity,
     githubUrl: "https://github.com/Piankeito/Finalactivity",
-    liveUrl: "",
+    liveUrl: KNOWN_LIVE_URLS.Finalactivity,
     languages: {
       HTML: 96,
     },
@@ -490,11 +498,13 @@ async function syncGithubRepositories(username, { initialLoad }) {
             repo.owner?.login || currentGithubHandle
           } (${repo.stargazers_count || 0} stars · ${repo.forks_count || 0} forks).`;
 
-        const liveUrl =
-          repo.homepage ||
-          (repo.name === "LEGARDER_CIT240_FINAL-PROJECT"
-            ? "https://piankeito.github.io/LEGARDER_CIT240_FINAL-PROJECT/"
-            : "");
+        const ownerLogin = (repo.owner?.login || currentGithubHandle).toLowerCase();
+        const pagesUrl = repo.has_pages
+          ? repo.name.toLowerCase() === `${ownerLogin}.github.io`
+            ? `https://${ownerLogin}.github.io/`
+            : `https://${ownerLogin}.github.io/${repo.name}/`
+          : "";
+        const liveUrl = repo.homepage || pagesUrl || KNOWN_LIVE_URLS[repo.name] || "";
 
         return {
           id: `gh-${repo.id}`,
@@ -1067,6 +1077,7 @@ function initProjectModal() {
   const descEl = document.getElementById("modal-description");
   const demoBox = document.getElementById("modal-demo-box");
   const githubEl = document.getElementById("modal-github-link");
+  const liveEl = document.getElementById("modal-live-link");
   if (!modal || !closeBtn || !dismissBtn) return;
 
   let lastTrigger = null;
@@ -1092,6 +1103,15 @@ function initProjectModal() {
         : "Repository metadata loaded.";
 
     githubEl.href = project.githubUrl;
+    if (liveEl) {
+      if (project.liveUrl) {
+        liveEl.href = project.liveUrl;
+        liveEl.hidden = false;
+      } else {
+        liveEl.href = "#";
+        liveEl.hidden = true;
+      }
+    }
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     closeBtn.focus();
